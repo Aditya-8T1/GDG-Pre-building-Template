@@ -30,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="scroll-progress" aria-hidden />
         <MotionProvider>
           <Navbar />
-          <main id="main" className="flex-1">
+          {/* overflow-x-clip: a mosaic tile sliding off the edge of the grid is cut off
+              at the page edge instead of making the page scroll sideways. */}
+          <main id="main" className="flex-1 overflow-x-clip">
             {children}
           </main>
           <Footer />

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
@@ -13,7 +14,7 @@ import {
   type VerticalId,
 } from "@/data/verticals";
 import { useNow } from "@/lib/useNow";
-import { EventRow } from "./EventRow";
+import { EventRow, eventRowItemClass } from "./EventRow";
 import { MemoryBlock } from "./MemoryBlock";
 import { Tile } from "./Tile";
 
@@ -94,11 +95,20 @@ export function EventsExplorer() {
               type="button"
               aria-pressed={when === value}
               onClick={() => setWhen(value)}
-              className={`min-h-10 flex-1 rounded-lg px-4 text-sm font-semibold ${
-                when === value ? "bg-fg text-bg" : "text-muted hover:text-fg"
+              className={`relative min-h-10 flex-1 rounded-lg px-4 text-sm font-semibold transition-colors ${
+                when === value ? "text-bg" : "text-muted hover:text-fg"
               }`}
             >
-              {label}
+              {/* The dark pill slides between the two options. layoutId tells Motion
+                  it is the same element in both places, so it animates the move. */}
+              {when === value ? (
+                <motion.span
+                  layoutId="view-switch-pill"
+                  className="absolute inset-0 rounded-lg bg-fg"
+                  transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                />
+              ) : null}
+              <span className="relative">{label}</span>
             </button>
           ))}
         </div>
@@ -187,36 +197,54 @@ export function EventsExplorer() {
         ) : null}
       </div>
 
-      {results.length > 0 ? (
-        when === "upcoming" ? (
-          <ul className="card mt-2 overflow-hidden">
-            {results.map((e) => (
-              <EventRow key={e.slug} event={e} />
-            ))}
-          </ul>
-        ) : (
-          <ul className="mt-2 space-y-4">
-            {results.map((e) => (
-              <MemoryBlock key={e.slug} event={e} />
-            ))}
-          </ul>
-        )
-      ) : (
-        <div className="card mt-2 flex flex-col items-center px-6 py-14 text-center">
-          <div className="flex gap-1.5" aria-hidden>
-            <Tile shape="ring" size={36} />
-            <Tile shape="dots" size={36} />
-            <Tile shape="dome" size={36} />
-          </div>
-          <p className="mt-4 text-lg font-bold">No events match that</p>
-          <p className="mt-1 text-muted">Try a different word, or clear the filters to see everything.</p>
-          {hasFilters ? (
-            <button type="button" onClick={clear} className="btn btn-outline mt-5">
-              Clear filters
-            </button>
-          ) : null}
-        </div>
-      )}
+      {/* Switching between Upcoming and Memories fades one view out, then the other in. */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={when}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.18 }}
+        >
+          {results.length === 0 ? (
+            <div className="card mt-2 flex flex-col items-center px-6 py-14 text-center">
+              <div className="flex gap-1.5" aria-hidden>
+                <Tile shape="ring" size={36} />
+                <Tile shape="dots" size={36} />
+                <Tile shape="dome" size={36} />
+              </div>
+              <p className="mt-4 text-lg font-bold">No events match that</p>
+              <p className="mt-1 text-muted">Try a different word, or clear the filters to see everything.</p>
+              {hasFilters ? (
+                <button type="button" onClick={clear} className="btn btn-outline mt-5">
+                  Clear filters
+                </button>
+              ) : null}
+            </div>
+          ) : (
+            // When a filter changes, rows that no longer match fade out and the rest
+            // slide up to close the gap. "layout" makes Motion animate each row from
+            // its old position to its new one.
+            <ul className={when === "upcoming" ? "card relative mt-2 overflow-hidden" : "relative mt-2 space-y-4"}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {results.map((e) => (
+                  <motion.li
+                    key={e.slug}
+                    layout
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.22, layout: { type: "spring", stiffness: 480, damping: 40 } }}
+                    className={when === "upcoming" ? eventRowItemClass : ""}
+                  >
+                    {when === "upcoming" ? <EventRow event={e} /> : <MemoryBlock event={e} />}
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

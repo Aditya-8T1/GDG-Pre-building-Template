@@ -4,7 +4,7 @@ import type { GdgEvent } from "@/data/events";
 import { getEventType, getVertical, toneText } from "@/data/verticals";
 import { longDate } from "@/lib/dates";
 import { PhotoSlot } from "./RecapGallery";
-import { Tile } from "./Tile";
+import { EventTile } from "./EventTile";
 
 // One past event in the Memories view: its name, what happened, and a strip of photos.
 export function MemoryBlock({ event }: { event: GdgEvent }) {
@@ -13,11 +13,10 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
   const photos = event.recap?.gallery.slice(0, 4) ?? [];
 
   return (
-    <li>
-      <article className="card grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+    <article className="reveal card grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.35fr] lg:items-center">
         <div>
           <p className={`flex items-center gap-2.5 text-sm font-semibold ${toneText[type.tone]}`}>
-            <Tile tone={type.tone} shape={vertical.shape} size={32} />
+            <EventTile event={event} size={32} />
             {type.name} · {vertical.name}
           </p>
           <h2 className="mt-3 text-2xl leading-tight font-extrabold tracking-tight">
@@ -51,7 +50,6 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
             ))}
           </ul>
         ) : null}
-      </article>
-    </li>
+    </article>
   );
 }

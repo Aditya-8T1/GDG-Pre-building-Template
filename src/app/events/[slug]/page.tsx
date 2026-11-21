@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, MapPin, Video } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { EventTile } from "@/components/EventTile";
 import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
 import { RecapGallery } from "@/components/RecapGallery";
 import { Tile } from "@/components/Tile";
@@ -46,14 +47,16 @@ export default async function EventPage({ params }: Props) {
           <div className="mt-4 grid gap-x-14 gap-y-7 lg:grid-cols-[1.4fr_1fr]">
             <div className="lg:col-start-1">
               <p className={`flex items-center gap-3 font-semibold ${toneText[type.tone]}`}>
-                <Tile tone={type.tone} shape={vertical.shape} size={48} />
+                <EventTile event={event} size={48} />
                 {type.name} · {vertical.name}
               </p>
-              <h1 className="h-display mt-4">{event.title}</h1>
-              <p className="mt-4 max-w-xl text-lg">{event.summary}</p>
+              <h1 className="enter h-display mt-4">{event.title}</h1>
+              <p className="enter mt-4 max-w-xl text-lg" style={{ "--i": 1 } as React.CSSProperties}>
+                {event.summary}
+              </p>
             </div>
 
-            <div className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="enter flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ "--i": 2 } as React.CSSProperties}>
               <div className="card hidden p-4 lg:block">
                 <TilePattern tone={type.tone} shape={vertical.shape} cells={12} />
               </div>
@@ -61,7 +64,7 @@ export default async function EventPage({ params }: Props) {
             </div>
 
             {/* Date, time and place */}
-            <dl className="grid gap-3 self-start sm:grid-cols-3 lg:col-start-1">
+            <dl className="enter grid gap-3 self-start sm:grid-cols-3 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
               <div className="card p-4">
                 <dt className="flex items-center gap-2 text-sm text-muted">
                   <Calendar className="size-4" aria-hidden /> Date
@@ -98,7 +101,7 @@ export default async function EventPage({ params }: Props) {
       <div className="container-page grid gap-12 py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
         <div className="space-y-12">
           {event.recap ? (
-            <section aria-labelledby="recap-heading" className="card bg-green-soft p-6">
+            <section aria-labelledby="recap-heading" className="reveal card bg-green-soft p-6">
               <p className="text-sm font-semibold text-green-t">Recap</p>
               <h2 id="recap-heading" className="h-section mt-1">
                 {event.recap.headline}
@@ -116,7 +119,7 @@ export default async function EventPage({ params }: Props) {
           ) : null}
 
           {event.recap ? (
-            <section aria-labelledby="gallery-heading">
+            <section aria-labelledby="gallery-heading" className="reveal">
               <h2 id="gallery-heading" className="h-section">
                 Gallery
               </h2>
@@ -127,7 +130,7 @@ export default async function EventPage({ params }: Props) {
             </section>
           ) : null}
 
-          <section aria-labelledby="about-heading">
+          <section aria-labelledby="about-heading" className="reveal">
             <h2 id="about-heading" className="h-section">
               About this event
             </h2>
@@ -138,7 +141,7 @@ export default async function EventPage({ params }: Props) {
             </div>
           </section>
 
-          <section aria-labelledby="agenda-heading">
+          <section aria-labelledby="agenda-heading" className="reveal">
             <h2 id="agenda-heading" className="h-section">
               Agenda
             </h2>
@@ -189,7 +192,7 @@ export default async function EventPage({ params }: Props) {
         </aside>
       </div>
 
-      <section aria-labelledby="more-heading" className="container-page">
+      <section aria-labelledby="more-heading" className="reveal container-page">
         <h2 id="more-heading" className="h-section">
           More events
         </h2>

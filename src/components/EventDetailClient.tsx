@@ -4,7 +4,7 @@ import { events, isPast, type GdgEvent } from "@/data/events";
 import { getEventType, toneText } from "@/data/verticals";
 import { useNow } from "@/lib/useNow";
 import { Countdown } from "./Countdown";
-import { EventRow } from "./EventRow";
+import { EventRow, eventRowItemClass } from "./EventRow";
 
 // The parts of the event page that depend on today's date.
 
@@ -53,7 +53,9 @@ export function RelatedEvents({ event }: { event: GdgEvent }) {
   return (
     <ul className="card overflow-hidden">
       {related.map(({ e, past }) => (
-        <EventRow key={e.slug} event={e} past={past} />
+        <li key={e.slug} className={eventRowItemClass}>
+          <EventRow event={e} past={past} />
+        </li>
       ))}
     </ul>
   );

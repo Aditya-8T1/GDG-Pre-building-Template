@@ -4,6 +4,7 @@ import { Avatar } from "@/components/Avatar";
 import { EventKinds } from "@/components/EventKinds";
 import { HeroMosaic } from "@/components/HeroMosaic";
 import { HomeEvents } from "@/components/HomeEvents";
+import { Words } from "@/components/Words";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
 
@@ -21,20 +22,21 @@ export default function HomePage() {
           </p>
 
           {/* PLACEHOLDER HEADLINE: rewrite this in your own words. */}
-          <h1 className="enter h-display mt-5" style={{ "--i": 1 } as React.CSSProperties}>
-            Many parts.
+          <h1 className="h-display mt-5">
+            <Words text="Many parts." />
             <br />
-            One <span className="text-blue-t">community</span>
+            <Words text="One" start={2} />
+            <Words text="community" start={3} className="text-blue-t" />
             <br />
-            of builders.
+            <Words text="of builders." start={4} />
           </h1>
 
-          <p className="enter mt-5 max-w-md text-lg text-muted" style={{ "--i": 2 } as React.CSSProperties}>
+          <p className="enter mt-5 max-w-md text-lg text-muted" style={{ "--i": 6 } as React.CSSProperties}>
             Eight verticals, four kinds of events, one place to learn, build and ship. Every tile here is
             something we run.
           </p>
 
-          <div className="enter mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ "--i": 3 } as React.CSSProperties}>
+          <div className="enter mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ "--i": 7 } as React.CSSProperties}>
             <a href={site.joinUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
               Join the community
               <span className="sr-only"> (opens in a new tab)</span>
@@ -47,7 +49,7 @@ export default function HomePage() {
 
         <div className="mx-auto w-full max-w-sm lg:max-w-none">
           <HeroMosaic />
-          <p className="enter mt-3 text-sm text-muted" style={{ "--i": 9 } as React.CSSProperties}>
+          <p className="enter mt-3 text-sm text-muted" style={{ "--i": 12 } as React.CSSProperties}>
             Each coloured tile is an upcoming event. Colour is its type, shape is its vertical.
           </p>
         </div>

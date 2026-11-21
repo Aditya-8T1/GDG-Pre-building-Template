@@ -75,13 +75,15 @@ Every animation moves or fades an element and nothing else, so the browser can r
 
 | Where | What happens | Built with |
 | --- | --- | --- |
-| Every page | Headings and hero content rise in on load | CSS |
+| Every page | Headings and hero content rise in on load. On Home the headline arrives word by word | CSS |
 | Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
 | Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
-| Hero mosaic | Tiles pop in, trade places every few seconds, and drift apart on scroll (desktop) | Motion |
-| Countdown | Numbers roll when they change | Motion |
+| Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. Tiles drift apart on scroll (desktop) | Motion |
+| Countdown | Numbers flip like departure board cards | Motion |
 | Events | Rows slide into place when you filter; the Upcoming and Memories views crossfade | Motion |
 | Opening an event | The event's tile travels from the list into the page header | View Transitions |
+| Event type panels | The corner tile turns as the panel scrolls past | CSS scroll-driven animations |
+| Footer | The eight vertical tiles arrive in a wave | CSS scroll-driven animations |
 | Team | Cards reshuffle when you filter and tilt toward the pointer (desktop) | Motion |
 
 - **Reduced motion.** If the device asks for less motion, movement is switched off and only gentle fades remain.

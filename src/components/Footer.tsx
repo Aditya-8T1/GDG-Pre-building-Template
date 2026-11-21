@@ -26,11 +26,11 @@ export function Footer() {
           </div>
 
           {/* Every vertical, one small tile each. Each tile opens that vertical's events. */}
-          <div className="reveal" style={{ "--i": 1 } as React.CSSProperties}>
-            <p className="text-sm text-muted">Browse by vertical</p>
+          <div>
+            <p className="reveal text-sm text-muted">Browse by vertical</p>
             <ul aria-label="Browse events by vertical" className="mt-3 grid w-max grid-cols-4 gap-2">
               {verticals.map((v, i) => (
-                <li key={v.id} className="group relative">
+                <li key={v.id} className="wave group relative" style={{ "--i": i } as React.CSSProperties}>
                   <Link
                     href={`/events?vertical=${v.id}`}
                     aria-label={`${v.name} events`}

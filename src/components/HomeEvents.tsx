@@ -34,7 +34,7 @@ export function HomeEvents() {
 
         {/* Latest recap */}
         {recap?.recap ? (
-          <article className="enter card flex flex-col bg-green-soft p-5 sm:p-7" style={{ "--i": 6 } as React.CSSProperties}>
+          <article className="enter card flex flex-col bg-green-soft p-5 sm:p-7" style={{ "--i": 9 } as React.CSSProperties}>
             <p className="flex items-center gap-2 text-sm font-semibold text-green-t">
               <Tile tone="green" shape={getVertical(recap.vertical).shape} size={24} />
               Latest recap · {recap.title}
@@ -79,7 +79,7 @@ function NextEventCard({ slug }: { slug: string }) {
   return (
     <article
       className={`enter card flex flex-col justify-between gap-6 border-2 p-5 sm:p-7 ${toneBorder[type.tone]}`}
-      style={{ "--i": 5 } as React.CSSProperties}
+      style={{ "--i": 8 } as React.CSSProperties}
     >
       <div>
         <p className={`flex items-center gap-2 text-sm font-semibold ${toneText[type.tone]}`}>

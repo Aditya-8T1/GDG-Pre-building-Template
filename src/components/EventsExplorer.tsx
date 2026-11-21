@@ -105,7 +105,7 @@ export function EventsExplorer() {
                 <motion.span
                   layoutId="view-switch-pill"
                   className="absolute inset-0 rounded-lg bg-fg"
-                  transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
                 />
               ) : null}
               <span className="relative">{label}</span>
@@ -201,10 +201,10 @@ export function EventsExplorer() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={when}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.32, ease: [0.16, 0.8, 0.2, 1] }}
         >
           {results.length === 0 ? (
             <div className="card mt-2 flex flex-col items-center px-6 py-14 text-center">
@@ -231,10 +231,10 @@ export function EventsExplorer() {
                   <motion.li
                     key={e.slug}
                     layout
-                    initial={{ opacity: 0, scale: 0.98 }}
+                    initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22, layout: { type: "spring", stiffness: 480, damping: 40 } }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.4, layout: { type: "spring", stiffness: 200, damping: 27 } }}
                     className={when === "upcoming" ? eventRowItemClass : ""}
                   >
                     {when === "upcoming" ? <EventRow event={e} /> : <MemoryBlock event={e} />}

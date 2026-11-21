@@ -179,10 +179,10 @@ export function TeamExplorer() {
                   <motion.li
                     key={m.name}
                     layout
-                    initial={{ opacity: 0, scale: 0.96 }}
+                    initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.22, layout: { type: "spring", stiffness: 420, damping: 38 } }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.4, layout: { type: "spring", stiffness: 200, damping: 27 } }}
                     className="min-w-0"
                   >
                     <Card member={m} />

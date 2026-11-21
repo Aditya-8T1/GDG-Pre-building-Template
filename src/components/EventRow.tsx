@@ -28,7 +28,11 @@ export function EventRow({ event, past = false }: { event: GdgEvent; past?: bool
       href={`/events/${event.slug}`}
       className={`group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 bg-card px-4 py-3.5 transition-colors sm:grid-cols-[auto_4.5rem_1fr_auto_auto] sm:px-5 ${hoverSoft[type.tone]}`}
     >
-      <EventTile event={event} size={44} className="transition-transform duration-200 group-hover:scale-110" />
+      <EventTile
+        event={event}
+        size={44}
+        className="transition-[rotate,scale] duration-500 ease-out group-hover:scale-110 group-hover:rotate-90"
+      />
 
       <p className="hidden sm:block">
         <span className="text-lg font-extrabold tabular-nums">{dayOfMonth(event.start)}</span>{" "}

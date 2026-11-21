@@ -23,14 +23,16 @@ export function EventKinds() {
           <li key={type.id} className="reveal" style={{ "--i": i } as React.CSSProperties}>
             <Link
               href={`/events?type=${type.id}`}
-              className={`group relative flex h-full min-h-64 flex-col overflow-hidden rounded-card p-5 ${toneSoft[type.tone]}`}
+              className={`group relative flex h-full min-h-64 flex-col overflow-hidden rounded-card p-5 transition-transform duration-500 ease-out hover:-translate-y-1.5 ${toneSoft[type.tone]}`}
             >
               {/* A large tile, tilted and cropped by the corner of the panel */}
+              {/* "scroll-turn" rotates the tile as the panel scrolls past (CSS).
+                  The hover classes add a swing on top of that. */}
               <Tile
                 tone={type.tone}
                 size={132}
-                className={`absolute -top-9 -right-9 transition-transform duration-300 group-hover:scale-110 ${
-                  i % 2 === 0 ? "rotate-12 group-hover:rotate-6" : "-rotate-12 group-hover:-rotate-6"
+                className={`scroll-turn absolute -top-9 -right-9 transition-[rotate,scale] duration-500 ease-out group-hover:scale-125 ${
+                  i % 2 === 0 ? "group-hover:rotate-45" : "group-hover:-rotate-45"
                 }`}
               />
 

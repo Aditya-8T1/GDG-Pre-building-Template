@@ -2,7 +2,7 @@
 
 An entry for **Interface Unlocked**, the GDG RVCE UI design challenge. It covers the three pages in the brief: Home, Events (with an event detail page) and Team.
 
-**Live demo:** _add the Vercel link here_
+**Live demo:** https://gdg-rvce.vercel.app
 
 ## The idea
 

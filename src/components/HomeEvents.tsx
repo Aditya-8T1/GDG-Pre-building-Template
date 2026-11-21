@@ -7,16 +7,14 @@ import { getEventType, getVertical, toneBorder, toneText } from "@/data/vertical
 import { longDate, time } from "@/lib/dates";
 import { useNow } from "@/lib/useNow";
 import { Countdown } from "./Countdown";
-import { EventRow } from "./EventRow";
 import { Tile } from "./Tile";
 
 // Home page sections that depend on today's date:
-// the next event, the latest recap, and the short upcoming list.
+// the next event and the latest recap.
 export function HomeEvents() {
   const now = useNow();
   const upcoming = upcomingEvents(now);
   const next = upcoming[0];
-  const more = upcoming.slice(1, 4);
   const recap = pastEvents(now).find((e) => e.recap);
 
   return (
@@ -59,30 +57,6 @@ export function HomeEvents() {
             </Link>
           </article>
         ) : null}
-      </section>
-
-      {/* Upcoming list on a tinted band */}
-      <section aria-labelledby="upcoming-heading" className="mt-10 bg-blue-soft py-12">
-        <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="upcoming-heading" className="h-section">
-              Upcoming events
-            </h2>
-            <Link href="/events" className="text-link inline-flex min-h-11 items-center gap-1.5 text-sm">
-              All events <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-
-          {more.length > 0 ? (
-            <ul className="card mt-4 overflow-hidden">
-              {more.map((e) => (
-                <EventRow key={e.slug} event={e} />
-              ))}
-            </ul>
-          ) : (
-            <p className="card mt-4 p-5 text-muted">More events will be announced soon.</p>
-          )}
-        </div>
       </section>
     </>
   );

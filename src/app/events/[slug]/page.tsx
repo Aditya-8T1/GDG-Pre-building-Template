@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, MapPin, Video } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
+import { RecapGallery } from "@/components/RecapGallery";
 import { Tile } from "@/components/Tile";
 import { TilePattern } from "@/components/TilePattern";
 import { events, getEvent } from "@/data/events";
@@ -111,6 +112,18 @@ export default async function EventPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {event.recap ? (
+            <section aria-labelledby="gallery-heading">
+              <h2 id="gallery-heading" className="h-section">
+                Gallery
+              </h2>
+              <p className="mt-1 text-sm text-muted">Photo slots. Real pictures from the event go here.</p>
+              <div className="mt-4">
+                <RecapGallery captions={event.recap.gallery} tone={type.tone} shape={vertical.shape} />
+              </div>
             </section>
           ) : null}
 

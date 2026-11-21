@@ -53,14 +53,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- Next event, recap, upcoming list ---------- */}
+      {/* ---------- Next event and latest recap ---------- */}
       <HomeEvents />
 
       {/* ---------- The four kinds of events ---------- */}
       <section aria-labelledby="kinds-heading" className="container-page mt-14">
-        <h2 id="kinds-heading" className="h-section">
-          Four ways to show up
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="kinds-heading" className="h-section">
+            Four ways to show up
+          </h2>
+          <Link href="/events" className="text-link inline-flex min-h-11 items-center gap-1.5 text-sm">
+            All events <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
         <div className="mt-5">
           <EventKinds />
         </div>

@@ -19,7 +19,8 @@ export type GdgEvent = {
   bring?: string[];
   registerUrl: string;
   // Only past events have a recap.
-  recap?: { headline: string; body: string; highlights: string[] };
+  // "gallery" lists photo captions. Each one is a slot waiting for a real photo.
+  recap?: { headline: string; body: string; highlights: string[]; gallery: string[] };
 };
 
 export const events: GdgEvent[] = [
@@ -217,6 +218,7 @@ export const events: GdgEvent[] = [
         "First-years shipped more than half of them",
         "The 3 AM debugging table became its own event",
       ],
+      gallery: ["Kick-off, 6 PM", "The demo wall", "3 AM debugging table", "Midnight demos", "Sunrise wrap-up"],
     },
   },
   {
@@ -243,6 +245,7 @@ export const events: GdgEvent[] = [
       headline: "Everyone left with a merged pull request",
       body: "We ended the session with a shared repository where every attendee added their name through a pull request. Merge conflicts included, on purpose.",
       highlights: ["A full lab on a Saturday", "Every attendee merged a PR", "Cheat sheet shared afterwards"],
+      gallery: ["A full lab", "First merge conflict", "The shared repository", "Cheat sheets"],
     },
   },
   {
@@ -267,6 +270,7 @@ export const events: GdgEvent[] = [
       headline: "Thirty phones, thirty first apps",
       body: "By the afternoon the room was passing phones around to try each other's apps. A few of them have kept building since.",
       highlights: ["Apps running on real devices", "Mentors from three verticals", "Follow-up sessions requested"],
+      gallery: ["Setup hour", "First app on a phone", "Passing phones around", "Mentors at work"],
     },
   },
   {
@@ -291,6 +295,7 @@ export const events: GdgEvent[] = [
       headline: "A paper reproduced live, bugs and all",
       body: "The demo broke twice, which turned out to be the most useful part. The notebook is shared with everyone who attended.",
       highlights: ["Live reproduction on stream", "Notebook shared", "Led to the Paper Reading Club"],
+      gallery: ["The paper", "Live notebook", "Questions"],
     },
   },
   {
@@ -315,6 +320,7 @@ export const events: GdgEvent[] = [
       headline: "A full auditorium to start the year",
       body: "Eight verticals pitched what they do, and the open floor afterwards ran an hour over. Most of this year's projects began as conversations that evening.",
       highlights: ["All eight verticals on stage", "Open floor ran an hour over", "New members across every branch"],
+      gallery: ["A full auditorium", "Vertical pitches", "The open floor", "New members", "The team"],
     },
   },
 ];

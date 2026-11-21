@@ -40,16 +40,16 @@ function ProfileLinks({ member }: { member: Member }) {
 }
 
 // Initials stand in for a photo. The small tile is the person's vertical.
-function Portrait({ member, size }: { member: Member; size: number }) {
+// The badge sits on a solid backing in the card's own colour ("backing"), so the
+// avatar behind it cannot show through the tile's rounded corners.
+function Portrait({ member, size, backing = "bg-card" }: { member: Member; size: number; backing?: string }) {
   const badge = Math.round(size * 0.4);
   return (
     <span className="relative inline-block shrink-0 self-start transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
       <Avatar name={member.name} tone={member.tone} size={size} />
-      <Tile
-        shape={getVertical(member.vertical).shape}
-        size={badge}
-        className="absolute -right-2 -bottom-2 rounded-lg ring-[3px] ring-card"
-      />
+      <span className={`absolute -right-2.5 -bottom-2.5 flex rounded-[10px] p-[3px] ${backing}`}>
+        <Tile shape={getVertical(member.vertical).shape} size={badge} />
+      </span>
     </span>
   );
 }
@@ -58,7 +58,7 @@ function Portrait({ member, size }: { member: Member; size: number }) {
 function FeatureCard({ member }: { member: Member }) {
   return (
     <Tilt className={`group card flex h-full flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
-      <Portrait member={member} size={88} />
+      <Portrait member={member} size={88} backing={toneSoft[member.tone]} />
       <h3 className="mt-6 text-2xl leading-tight font-extrabold tracking-tight">{member.name}</h3>
       <p className={`font-semibold ${toneText[member.tone]}`}>{member.role}</p>
       <p className="mt-3">{member.bio}</p>

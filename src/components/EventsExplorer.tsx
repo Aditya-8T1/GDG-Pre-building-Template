@@ -14,11 +14,12 @@ import {
 } from "@/data/verticals";
 import { useNow } from "@/lib/useNow";
 import { EventRow } from "./EventRow";
+import { MemoryBlock } from "./MemoryBlock";
 import { Tile } from "./Tile";
 
 // The Events list with search and filters.
 // How filtering works: we keep four small pieces of state (search text, type,
-// vertical, upcoming or past) and on every render we filter the mock data array
+// vertical, upcoming or memories) and on every render we filter the mock data array
 // with them. No server call is needed.
 
 const filterButton = (active: boolean) =>
@@ -35,7 +36,9 @@ export function EventsExplorer() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<EventTypeId | "all">(startType);
   const [vertical, setVertical] = useState<VerticalId | "all">(startVertical);
-  const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
+  // Two views: upcoming events as a list, or past events as "memories" with photos.
+  // /events?view=memories opens the second one directly.
+  const [when, setWhen] = useState<"upcoming" | "past">(params.get("view") === "memories" ? "past" : "upcoming");
   // On phones the eight vertical filters are folded away until asked for.
   const [showVerticals, setShowVerticals] = useState(startVertical !== "all");
 
@@ -79,18 +82,23 @@ export function EventsExplorer() {
           />
         </div>
 
-        <div role="group" aria-label="Show upcoming or past events" className="flex rounded-tile border border-line p-1">
-          {(["upcoming", "past"] as const).map((value) => (
+        <div role="group" aria-label="Show upcoming events or memories of past events" className="flex rounded-tile border border-line p-1">
+          {(
+            [
+              ["upcoming", "Upcoming"],
+              ["past", "Memories"],
+            ] as const
+          ).map(([value, label]) => (
             <button
               key={value}
               type="button"
               aria-pressed={when === value}
               onClick={() => setWhen(value)}
-              className={`min-h-10 flex-1 rounded-lg px-4 text-sm font-semibold capitalize ${
+              className={`min-h-10 flex-1 rounded-lg px-4 text-sm font-semibold ${
                 when === value ? "bg-fg text-bg" : "text-muted hover:text-fg"
               }`}
             >
-              {value}
+              {label}
             </button>
           ))}
         </div>
@@ -169,7 +177,7 @@ export function EventsExplorer() {
       {/* Results */}
       <div className="mt-8 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm text-muted">
-          Showing {results.length} {when} {results.length === 1 ? "event" : "events"}
+          Showing {results.length} {when === "upcoming" ? "upcoming" : "past"} {results.length === 1 ? "event" : "events"}
         </p>
         {hasFilters ? (
           <button type="button" onClick={clear} className="text-link min-h-11 text-sm">
@@ -179,11 +187,19 @@ export function EventsExplorer() {
       </div>
 
       {results.length > 0 ? (
-        <ul className="card mt-2 overflow-hidden">
-          {results.map((e) => (
-            <EventRow key={e.slug} event={e} past={when === "past"} />
-          ))}
-        </ul>
+        when === "upcoming" ? (
+          <ul className="card mt-2 overflow-hidden">
+            {results.map((e) => (
+              <EventRow key={e.slug} event={e} />
+            ))}
+          </ul>
+        ) : (
+          <ul className="mt-2 space-y-4">
+            {results.map((e) => (
+              <MemoryBlock key={e.slug} event={e} />
+            ))}
+          </ul>
+        )
       ) : (
         <div className="card mt-2 flex flex-col items-center px-6 py-14 text-center">
           <div className="flex gap-1.5" aria-hidden>

@@ -49,12 +49,20 @@ export function HomeEvents() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={`/events/${recap.slug}`}
-              className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-green-t underline-offset-4 hover:underline"
-            >
-              Read the recap <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            <div className="mt-auto flex flex-wrap gap-x-6 pt-4">
+              <Link
+                href={`/events/${recap.slug}`}
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-green-t underline-offset-4 hover:underline"
+              >
+                Read the recap <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link
+                href="/events?view=memories"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+              >
+                All memories <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
           </article>
         ) : null}
       </section>

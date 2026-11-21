@@ -12,8 +12,8 @@ export default function EventsPage() {
     <div className="container-page py-12 sm:py-16">
       <h1 className="h-display">Events</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        Everything we are running, and everything we have run. Filter by colour for the kind of event, or by
-        shape for the vertical behind it.
+        See what is coming up, or switch to Memories to relive what we have already run. Filter by colour for
+        the kind of event, or by shape for the vertical behind it.
       </p>
 
       <div className="mt-8">

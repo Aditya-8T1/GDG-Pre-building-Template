@@ -41,53 +41,54 @@ export default async function EventPage({ params }: Props) {
             <ArrowLeft className="size-4" aria-hidden /> All events
           </Link>
 
-          <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-            <div>
+          {/* On phones the order is: title, register, details. On desktop register sits on the right. */}
+          <div className="mt-4 grid gap-x-14 gap-y-7 lg:grid-cols-[1.4fr_1fr]">
+            <div className="lg:col-start-1">
               <p className={`flex items-center gap-3 font-semibold ${toneText[type.tone]}`}>
                 <Tile tone={type.tone} shape={vertical.shape} size={48} />
                 {type.name} · {vertical.name}
               </p>
               <h1 className="h-display mt-4">{event.title}</h1>
               <p className="mt-4 max-w-xl text-lg">{event.summary}</p>
-
-              {/* Date, time and place */}
-              <dl className="mt-7 grid gap-3 sm:grid-cols-3">
-                <div className="card p-4">
-                  <dt className="flex items-center gap-2 text-sm text-muted">
-                    <Calendar className="size-4" aria-hidden /> Date
-                  </dt>
-                  <dd className="mt-1 font-bold">
-                    {longDate(event.start)}
-                    {sameDay ? null : <span className="block text-sm font-normal text-muted">to {longDate(event.end)}</span>}
-                  </dd>
-                </div>
-                <div className="card p-4">
-                  <dt className="flex items-center gap-2 text-sm text-muted">
-                    <Clock className="size-4" aria-hidden /> Time
-                  </dt>
-                  <dd className="mt-1 font-bold">{timeRange(event.start, event.end)}</dd>
-                </div>
-                <div className="card p-4">
-                  <dt className="flex items-center gap-2 text-sm text-muted">
-                    {event.mode === "Online" ? <Video className="size-4" aria-hidden /> : <MapPin className="size-4" aria-hidden />}
-                    {event.mode === "Online" ? "Online" : "Venue"}
-                  </dt>
-                  <dd className="mt-1 font-bold">
-                    {event.venue}
-                    <span className="block text-sm font-normal text-muted">
-                      {event.mode === "Online" ? "Link sent after you register" : "RVCE campus"}
-                    </span>
-                  </dd>
-                </div>
-              </dl>
             </div>
 
-            <div className="flex flex-col gap-6">
-              <div className="card p-4">
-                <TilePattern tone={type.tone} shape={vertical.shape} cells={18} />
+            <div className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <div className="card hidden p-4 lg:block">
+                <TilePattern tone={type.tone} shape={vertical.shape} cells={12} />
               </div>
               <EventAction event={event} />
             </div>
+
+            {/* Date, time and place */}
+            <dl className="grid gap-3 self-start sm:grid-cols-3 lg:col-start-1">
+              <div className="card p-4">
+                <dt className="flex items-center gap-2 text-sm text-muted">
+                  <Calendar className="size-4" aria-hidden /> Date
+                </dt>
+                <dd className="mt-1 font-bold">
+                  {longDate(event.start)}
+                  {sameDay ? null : <span className="block text-sm font-normal text-muted">to {longDate(event.end)}</span>}
+                </dd>
+              </div>
+              <div className="card p-4">
+                <dt className="flex items-center gap-2 text-sm text-muted">
+                  <Clock className="size-4" aria-hidden /> Time
+                </dt>
+                <dd className="mt-1 font-bold">{timeRange(event.start, event.end)}</dd>
+              </div>
+              <div className="card p-4">
+                <dt className="flex items-center gap-2 text-sm text-muted">
+                  {event.mode === "Online" ? <Video className="size-4" aria-hidden /> : <MapPin className="size-4" aria-hidden />}
+                  {event.mode === "Online" ? "Online" : "Venue"}
+                </dt>
+                <dd className="mt-1 font-bold">
+                  {event.venue}
+                  <span className="block text-sm font-normal text-muted">
+                    {event.mode === "Online" ? "Link sent after you register" : "RVCE campus"}
+                  </span>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </header>

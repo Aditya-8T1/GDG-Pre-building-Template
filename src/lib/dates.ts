@@ -20,4 +20,11 @@ export const longDate = (iso: string) =>
 export const time = (iso: string) =>
   fmt({ hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(iso)).toUpperCase();
 
-export const timeRange = (start: string, end: string) => `${time(start)} to ${time(end)} IST`;
+const weekday = (iso: string) => fmt({ weekday: "short" }).format(new Date(iso));
+
+// Same day:  "2:00 PM to 4:30 PM IST"
+// Overnight: "10:00 AM Sat to 10:00 AM Sun IST"
+export const timeRange = (start: string, end: string) =>
+  longDate(start) === longDate(end)
+    ? `${time(start)} to ${time(end)} IST`
+    : `${time(start)} ${weekday(start)} to ${time(end)} ${weekday(end)} IST`;

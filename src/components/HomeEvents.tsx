@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pastEvents, upcomingEvents } from "@/data/events";
-import { eventTypes, getEventType, getVertical, toneBorder, toneText } from "@/data/verticals";
+import { getEventType, getVertical, toneBorder, toneText } from "@/data/verticals";
 import { longDate, time } from "@/lib/dates";
 import { useNow } from "@/lib/useNow";
 import { Countdown } from "./Countdown";
 import { EventRow } from "./EventRow";
 import { Tile } from "./Tile";
-import { TilePattern } from "./TilePattern";
 
 // Home page sections that depend on today's date:
 // the next event, the latest recap, and the short upcoming list.
@@ -37,24 +36,27 @@ export function HomeEvents() {
 
         {/* Latest recap */}
         {recap?.recap ? (
-          <article className="card overflow-hidden bg-green-soft">
-            <div className="p-4 pb-0">
-              <TilePattern tone="green" shape={getVertical(recap.vertical).shape} cells={12} />
-            </div>
-            <div className="p-5">
-              <p className="flex items-center gap-2 text-sm font-semibold text-green-t">
-                <Tile tone="green" shape={getVertical(recap.vertical).shape} size={24} />
-                Latest recap · {recap.title}
-              </p>
-              <h2 className="mt-2 text-xl font-extrabold tracking-tight">{recap.recap.headline}</h2>
-              <p className="mt-1 line-clamp-2 text-sm text-muted">{recap.recap.body}</p>
-              <Link
-                href={`/events/${recap.slug}`}
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-green-t underline-offset-4 hover:underline"
-              >
-                Read the recap <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </div>
+          <article className="card flex flex-col bg-green-soft p-5 sm:p-7">
+            <p className="flex items-center gap-2 text-sm font-semibold text-green-t">
+              <Tile tone="green" shape={getVertical(recap.vertical).shape} size={24} />
+              Latest recap · {recap.title}
+            </p>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">{recap.recap.headline}</h2>
+            <p className="mt-2 text-muted">{recap.recap.body}</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {recap.recap.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2.5">
+                  <Tile tone="green" size={10} className="mt-1.5" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/events/${recap.slug}`}
+              className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-green-t underline-offset-4 hover:underline"
+            >
+              Read the recap <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </article>
         ) : null}
       </section>
@@ -70,21 +72,6 @@ export function HomeEvents() {
               All events <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-
-          {/* Shortcuts into the Events page, already filtered */}
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Browse by event type">
-            {eventTypes.map((t) => (
-              <li key={t.id}>
-                <Link
-                  href={`/events?type=${t.id}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-tile border border-line bg-bg px-3 text-sm font-medium hover:border-fg"
-                >
-                  <Tile tone={t.tone} size={16} />
-                  {t.plural}
-                </Link>
-              </li>
-            ))}
-          </ul>
 
           {more.length > 0 ? (
             <ul className="card mt-4 overflow-hidden">

@@ -10,7 +10,7 @@ const tones: Exclude<Tone, "neutral">[] = ["blue", "red", "yellow", "green"];
 // one big line, with all eight verticals as a small block of tiles.
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-16 border-t border-line">
       <div className="container-page pt-14 sm:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
           <div>

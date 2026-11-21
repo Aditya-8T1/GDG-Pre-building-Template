@@ -48,14 +48,15 @@ export type EventType = {
   id: EventTypeId;
   name: string;
   plural: string;
+  blurb: string;
   tone: Exclude<Tone, "neutral">;
 };
 
 export const eventTypes: EventType[] = [
-  { id: "workshop", name: "Workshop", plural: "Workshops", tone: "blue" },
-  { id: "hackathon", name: "Hackathon", plural: "Hackathons", tone: "red" },
-  { id: "talk", name: "Talk", plural: "Talks", tone: "yellow" },
-  { id: "community", name: "Community", plural: "Community", tone: "green" },
+  { id: "workshop", name: "Workshop", plural: "Workshops", tone: "blue", blurb: "Hands-on sessions where everyone builds the same thing, step by step." },
+  { id: "hackathon", name: "Hackathon", plural: "Hackathons", tone: "red", blurb: "Long builds with a team, a deadline and mentors on the floor." },
+  { id: "talk", name: "Talk", plural: "Talks", tone: "yellow", blurb: "One topic, explained by someone who has actually done it." },
+  { id: "community", name: "Community", plural: "Community", tone: "green", blurb: "Study jams, open nights and meetups. Come as you are." },
 ];
 
 export function getVertical(id: VerticalId): Vertical {

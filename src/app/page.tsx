@@ -3,8 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { HeroMosaic } from "@/components/HeroMosaic";
 import { HomeEvents } from "@/components/HomeEvents";
-import { site, socials } from "@/data/site";
+import { Tile } from "@/components/Tile";
+import { site } from "@/data/site";
 import { team } from "@/data/team";
+import { eventTypes } from "@/data/verticals";
 
 export default function HomePage() {
   const shown = team.slice(0, 5);
@@ -47,7 +49,7 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-sm lg:max-w-none">
           <HeroMosaic />
           <p className="mt-3 text-sm text-muted">
-            Colour is the event type. Shape is the vertical. Hover or tap a tile.
+            Each coloured tile is an upcoming event. Colour is its type, shape is its vertical.
           </p>
         </div>
       </section>
@@ -55,11 +57,36 @@ export default function HomePage() {
       {/* ---------- Next event, recap, upcoming list ---------- */}
       <HomeEvents />
 
-      {/* ---------- Team teaser and community links ---------- */}
-      <section className="container-page mt-12 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-        <div className="card flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
+      {/* ---------- The four kinds of events ---------- */}
+      <section aria-labelledby="kinds-heading" className="container-page mt-14">
+        <h2 id="kinds-heading" className="h-section">
+          Four ways to show up
+        </h2>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {eventTypes.map((t) => (
+            <li key={t.id}>
+              <Link
+                href={`/events?type=${t.id}`}
+                className="group card flex h-full flex-col p-5 transition-colors hover:border-fg"
+              >
+                <Tile tone={t.tone} size={36} className="transition-transform duration-200 group-hover:scale-110" />
+                <span className="mt-4 text-lg font-extrabold tracking-tight">{t.plural}</span>
+                <span className="mt-1 text-sm text-muted">{t.blurb}</span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold">
+                  See {t.plural.toLowerCase()} <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Team teaser ---------- */}
+      <section className="container-page mt-4">
+        <div className="card flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight">The people behind it</h2>
+            <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">The people behind it</h2>
+            <p className="mt-1 text-muted">Three core members, eight vertical leads and a lot of builders.</p>
             <Link href="/team" className="text-link mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm">
               Meet the team <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -76,24 +103,6 @@ export default function HomePage() {
                 <span className="sr-only"> more people</span>
               </span>
             </li>
-          </ul>
-        </div>
-
-        <div className="card p-5 sm:p-6">
-          <h2 className="text-xl font-extrabold tracking-tight">Stay connected</h2>
-          <ul className="mt-2 flex flex-wrap gap-x-5">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
-                >
-                  {s.label} ↗<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
           </ul>
         </div>
       </section>

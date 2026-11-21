@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { pastEvents, upcomingEvents } from "@/data/events";
 import {
   eventTypes,
@@ -36,6 +36,8 @@ export function EventsExplorer() {
   const [type, setType] = useState<EventTypeId | "all">(startType);
   const [vertical, setVertical] = useState<VerticalId | "all">(startVertical);
   const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
+  // On phones the eight vertical filters are folded away until asked for.
+  const [showVerticals, setShowVerticals] = useState(startVertical !== "all");
 
   const now = useNow();
   const pool = when === "upcoming" ? upcomingEvents(now) : pastEvents(now);
@@ -121,10 +123,25 @@ export function EventsExplorer() {
 
         {/* Shape = vertical */}
         <div className="min-w-0">
-          <p id="vertical-label" className="text-sm font-semibold">
+          <p id="vertical-label" className="hidden text-sm font-semibold sm:block">
             Shape is the vertical
           </p>
-          <div role="group" aria-labelledby="vertical-label" className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-expanded={showVerticals}
+            aria-controls="vertical-filters"
+            onClick={() => setShowVerticals(!showVerticals)}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold sm:hidden"
+          >
+            <ChevronDown className={`size-4 transition-transform ${showVerticals ? "rotate-180" : ""}`} aria-hidden />
+            Filter by vertical{vertical !== "all" ? `: ${getVertical(vertical).name}` : ""}
+          </button>
+          <div
+            id="vertical-filters"
+            role="group"
+            aria-label="Filter by vertical"
+            className={`mt-2 flex-wrap gap-2 sm:flex ${showVerticals ? "flex" : "hidden"}`}
+          >
             <button
               type="button"
               aria-pressed={vertical === "all"}

@@ -10,18 +10,21 @@ import { Tile } from "./Tile";
 // The hero mosaic is a live picture of the chapter, not decoration:
 //   a coloured tile = an upcoming event (click to open it)
 //   a grey tile     = a vertical (click to browse its events)
-// Coloured tiles sit on a checkerboard so the colours spread evenly.
-const COLOURED_SLOTS = [0, 2, 5, 7, 8, 10, 13, 15];
+// The grid has 12 slots. Events claim slots in this order, which spreads
+// the colours across the grid. Whatever is left over becomes grey verticals.
+const SLOT_ORDER = [0, 5, 10, 3, 8, 2, 7, 11];
+const TOTAL = 12;
 
 export function HeroMosaic() {
   const now = useNow();
-  const upcoming = upcomingEvents(now).slice(0, COLOURED_SLOTS.length);
+  const upcoming = upcomingEvents(now).slice(0, SLOT_ORDER.length);
+  const colouredSlots = SLOT_ORDER.slice(0, upcoming.length).sort((a, b) => a - b);
 
   let eventIndex = 0;
   let verticalIndex = 0;
 
-  const cells = Array.from({ length: 16 }, (_, i) => {
-    const event = COLOURED_SLOTS.includes(i) ? upcoming[eventIndex++] : undefined;
+  const cells = Array.from({ length: TOTAL }, (_, i) => {
+    const event = colouredSlots.includes(i) ? upcoming[eventIndex++] : undefined;
     if (event) {
       const type = getEventType(event.type);
       const vertical = getVertical(event.vertical);

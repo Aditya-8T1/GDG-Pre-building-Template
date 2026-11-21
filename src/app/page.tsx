@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { EventKinds } from "@/components/EventKinds";
 import { HeroMosaic } from "@/components/HeroMosaic";
 import { HomeEvents } from "@/components/HomeEvents";
-import { Tile } from "@/components/Tile";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
-import { eventTypes } from "@/data/verticals";
 
 export default function HomePage() {
   const shown = team.slice(0, 5);
@@ -62,23 +61,9 @@ export default function HomePage() {
         <h2 id="kinds-heading" className="h-section">
           Four ways to show up
         </h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {eventTypes.map((t) => (
-            <li key={t.id}>
-              <Link
-                href={`/events?type=${t.id}`}
-                className="group card flex h-full flex-col p-5 transition-colors hover:border-fg"
-              >
-                <Tile tone={t.tone} size={36} className="transition-transform duration-200 group-hover:scale-110" />
-                <span className="mt-4 text-lg font-extrabold tracking-tight">{t.plural}</span>
-                <span className="mt-1 text-sm text-muted">{t.blurb}</span>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold">
-                  See {t.plural.toLowerCase()} <ArrowRight className="size-4" aria-hidden />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-5">
+          <EventKinds />
+        </div>
       </section>
 
       {/* ---------- Team teaser ---------- */}

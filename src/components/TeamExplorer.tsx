@@ -5,6 +5,7 @@ import { useState } from "react";
 import { groups, team, type Member } from "@/data/team";
 import { getVertical, toneSoft, toneText, verticals, type VerticalId } from "@/data/verticals";
 import { Avatar } from "./Avatar";
+import { SectionHeading } from "./SectionHeading";
 import { Tile } from "./Tile";
 import { Tilt } from "./Tilt";
 
@@ -39,16 +40,25 @@ function ProfileLinks({ member }: { member: Member }) {
   );
 }
 
-// Initials stand in for a photo. The small tile is the person's vertical.
-// The badge sits on a solid backing in the card's own colour ("backing"), so the
-// avatar behind it cannot show through the tile's rounded corners.
+// Initials stand in for a photo. Hover or focus the card and the portrait flips
+// over like a card to show the person's vertical tile on its back.
+// How the flip works: the two faces sit back to back in 3D. Each face hides its
+// own back side, so turning the pair half a circle swaps which one you see.
+// The small badge sits on a solid backing in the card's own colour ("backing"),
+// so the avatar behind it cannot show through the tile's rounded corners.
 function Portrait({ member, size, backing = "bg-card" }: { member: Member; size: number; backing?: string }) {
   const badge = Math.round(size * 0.4);
+  const shape = getVertical(member.vertical).shape;
   return (
-    <span className="relative inline-block shrink-0 self-start transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
-      <Avatar name={member.name} tone={member.tone} size={size} />
+    <span className="relative inline-block shrink-0 self-start perspective-[700px]">
+      <span className="relative block transition-transform duration-700 ease-out transform-3d group-focus-within:rotate-y-180 group-hover:rotate-y-180">
+        <Avatar name={member.name} tone={member.tone} size={size} className="backface-hidden" />
+        <span aria-hidden className="absolute inset-0 rotate-y-180 backface-hidden">
+          <Tile tone={member.tone} shape={shape} size={size} />
+        </span>
+      </span>
       <span className={`absolute -right-2.5 -bottom-2.5 flex rounded-[10px] p-[3px] ${backing}`}>
-        <Tile shape={getVertical(member.vertical).shape} size={badge} />
+        <Tile shape={shape} size={badge} />
       </span>
     </span>
   );
@@ -117,6 +127,8 @@ function MemberRow({ member }: { member: Member }) {
   );
 }
 
+const groupTone = { core: "blue", leads: "red", members: "green" } as const;
+
 const layouts = {
   core: { Card: FeatureCard, grid: "grid gap-4 md:grid-cols-3" },
   leads: { Card: LeadCard, grid: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4" },
@@ -168,9 +180,9 @@ export function TeamExplorer() {
         const { Card, grid } = layouts[group.id];
         return (
           <section key={group.id} aria-labelledby={`group-${group.id}`} className="mt-12">
-            <h2 id={`group-${group.id}`} className="h-section">
+            <SectionHeading id={`group-${group.id}`} tone={groupTone[group.id]} shape="stripes">
               {group.title}
-            </h2>
+            </SectionHeading>
             <p className="mt-1 text-muted">{group.note}</p>
             {/* Filtering: people who no longer match fade out, the rest slide into place. */}
             <ul className={`relative mt-5 ${grid}`}>

@@ -10,7 +10,7 @@ export function Words({ text, start = 0, className = "" }: { text: string; start
       {text.split(" ").map((word, i) => (
         <Fragment key={i}>
           <span className="word-mask">
-            <span className={`word ${className}`} style={{ "--i": start + i } as React.CSSProperties}>
+            <span className={`word ${className}`.trim()} style={{ "--i": start + i } as React.CSSProperties}>
               {word}
             </span>
           </span>{" "}

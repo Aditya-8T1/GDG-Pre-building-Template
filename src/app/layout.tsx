@@ -27,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <div className="scroll-progress" aria-hidden />
         <MotionProvider>
           <Navbar />
           <main id="main" className="flex-1">

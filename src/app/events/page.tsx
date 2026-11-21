@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PageTransition } from "@/components/PageTransition";
 import { EventsExplorer } from "@/components/EventsExplorer";
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
+    <PageTransition>
     <div className="container-page py-10 sm:py-12">
       <h1 className="enter h-display">Events</h1>
       <p className="enter mt-4 max-w-xl text-lg text-muted" style={{ "--i": 1 } as React.CSSProperties}>
@@ -22,5 +24,6 @@ export default function EventsPage() {
         </Suspense>
       </div>
     </div>
+    </PageTransition>
   );
 }

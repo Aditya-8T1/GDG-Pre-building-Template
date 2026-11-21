@@ -3,7 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { EventKinds } from "@/components/EventKinds";
 import { HeroMosaic } from "@/components/HeroMosaic";
+import { PageTransition } from "@/components/PageTransition";
 import { HomeEvents } from "@/components/HomeEvents";
+import { SectionHeading } from "@/components/SectionHeading";
 import { Words } from "@/components/Words";
 import { site } from "@/data/site";
 import { team } from "@/data/team";
@@ -12,7 +14,7 @@ export default function HomePage() {
   const shown = team.slice(0, 5);
 
   return (
-    <>
+    <PageTransition>
       {/* ---------- Hero ---------- */}
       <section className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
@@ -26,7 +28,7 @@ export default function HomePage() {
             <Words text="Many parts." />
             <br />
             <Words text="One" start={2} />
-            <Words text="community" start={3} className="text-blue-t" />
+            <Words text="community" start={3} className="word-accent text-blue-t" />
             <br />
             <Words text="of builders." start={4} />
           </h1>
@@ -61,9 +63,9 @@ export default function HomePage() {
       {/* ---------- The four kinds of events ---------- */}
       <section aria-labelledby="kinds-heading" className="container-page mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="kinds-heading" className="h-section">
+          <SectionHeading id="kinds-heading" tone="red" shape="square">
             Four ways to show up
-          </h2>
+          </SectionHeading>
           <Link href="/events" className="text-link inline-flex min-h-11 items-center gap-1.5 text-sm">
             All events <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -98,6 +100,6 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

@@ -75,7 +75,7 @@ Every animation moves or fades an element and nothing else, so the browser can r
 
 | Where | What happens | Built with |
 | --- | --- | --- |
-| Every page | Headings and hero content rise in on load. On Home the headline arrives word by word | CSS |
+| Every page | Headings and hero content rise in on load. On Home the headline arrives word by word and the accent word takes its colour last | CSS |
 | Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
 | Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
 | Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. Tiles drift apart on scroll (desktop) | Motion |
@@ -84,7 +84,10 @@ Every animation moves or fades an element and nothing else, so the browser can r
 | Opening an event | The event's tile travels from the list into the page header | View Transitions |
 | Event type panels | The corner tile turns as the panel scrolls past | CSS scroll-driven animations |
 | Footer | The eight vertical tiles arrive in a wave | CSS scroll-driven animations |
-| Team | Cards reshuffle when you filter and tilt toward the pointer (desktop) | Motion |
+| Section headings | A small tile rolls in and the words follow | CSS scroll-driven animations |
+| Top edge | A four-colour bar fills as you scroll the page | CSS scroll-driven animations |
+| Changing page | The old page lifts away and the new one rises in, while the navbar stays still | View Transitions |
+| Team | Cards reshuffle when you filter and tilt toward the pointer (desktop). Portraits flip to show the person's vertical tile | Motion and CSS |
 
 - **Reduced motion.** If the device asks for less motion, movement is switched off and only gentle fades remain.
 - **Phones.** Scroll drift and card tilt are desktop only. Phones keep the load-in, the countdown and the list animations.

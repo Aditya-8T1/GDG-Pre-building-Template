@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/components/PageTransition";
 import { TeamExplorer } from "@/components/TeamExplorer";
 import { site } from "@/data/site";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function TeamPage() {
   return (
+    <PageTransition>
     <div className="container-page py-12 sm:py-16">
       <h1 className="enter h-display">Team</h1>
       <p className="enter mt-4 max-w-xl text-lg text-muted" style={{ "--i": 1 } as React.CSSProperties}>
@@ -31,5 +33,6 @@ export default function TeamPage() {
         </a>
       </section>
     </div>
+    </PageTransition>
   );
 }

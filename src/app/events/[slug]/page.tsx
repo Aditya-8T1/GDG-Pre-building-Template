@@ -5,7 +5,9 @@ import { ArrowLeft, Calendar, Clock, MapPin, Video } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { EventTile } from "@/components/EventTile";
 import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
+import { PageTransition } from "@/components/PageTransition";
 import { RecapGallery } from "@/components/RecapGallery";
+import { SectionHeading } from "@/components/SectionHeading";
 import { Tile } from "@/components/Tile";
 import { TilePattern } from "@/components/TilePattern";
 import { events, getEvent } from "@/data/events";
@@ -35,6 +37,7 @@ export default async function EventPage({ params }: Props) {
   const sameDay = longDate(event.start) === longDate(event.end);
 
   return (
+    <PageTransition>
     <article>
       {/* ---------- Header on a tinted band in the event's colour ---------- */}
       <header className={toneSoft[type.tone]}>
@@ -120,9 +123,9 @@ export default async function EventPage({ params }: Props) {
 
           {event.recap ? (
             <section aria-labelledby="gallery-heading" className="reveal">
-              <h2 id="gallery-heading" className="h-section">
+              <SectionHeading id="gallery-heading" tone={type.tone} shape={vertical.shape}>
                 Gallery
-              </h2>
+              </SectionHeading>
               <p className="mt-1 text-sm text-muted">Photo slots. Real pictures from the event go here.</p>
               <div className="mt-4">
                 <RecapGallery captions={event.recap.gallery} tone={type.tone} shape={vertical.shape} />
@@ -131,9 +134,9 @@ export default async function EventPage({ params }: Props) {
           ) : null}
 
           <section aria-labelledby="about-heading" className="reveal">
-            <h2 id="about-heading" className="h-section">
-              About this event
-            </h2>
+            <SectionHeading id="about-heading" tone={type.tone} shape={vertical.shape}>
+                About this event
+              </SectionHeading>
             <div className="mt-3 max-w-2xl space-y-3 text-lg text-muted">
               {event.about.map((p) => (
                 <p key={p}>{p}</p>
@@ -142,9 +145,9 @@ export default async function EventPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="agenda-heading" className="reveal">
-            <h2 id="agenda-heading" className="h-section">
-              Agenda
-            </h2>
+            <SectionHeading id="agenda-heading" tone={type.tone} shape={vertical.shape}>
+                Agenda
+              </SectionHeading>
             <ol className="card mt-4 overflow-hidden">
               {event.agenda.map((item) => (
                 <li key={item.time + item.label} className="grid grid-cols-[6rem_1fr] gap-4 border-t border-line px-5 py-3.5 first:border-t-0">
@@ -193,13 +196,14 @@ export default async function EventPage({ params }: Props) {
       </div>
 
       <section aria-labelledby="more-heading" className="reveal container-page">
-        <h2 id="more-heading" className="h-section">
-          More events
-        </h2>
+        <SectionHeading id="more-heading" tone={type.tone} shape={vertical.shape}>
+                More events
+              </SectionHeading>
         <div className="mt-4">
           <RelatedEvents event={event} />
         </div>
       </section>
     </article>
+    </PageTransition>
   );
 }

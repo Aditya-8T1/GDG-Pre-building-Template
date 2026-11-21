@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/figtree";
+import "./globals.css";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { themeInitScript } from "@/components/ThemeToggle";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: { default: site.name, template: `%s · ${site.shortName}` },
+  description: site.description,
+};
+
+// The root layout wraps every page: theme script, navbar, page content, footer.
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    // suppressHydrationWarning: the theme script sets data-theme before React loads.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-tile focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

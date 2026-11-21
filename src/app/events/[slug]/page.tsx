@@ -1,0 +1,187 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar, Clock, MapPin, Video } from "lucide-react";
+import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
+import { Tile } from "@/components/Tile";
+import { TilePattern } from "@/components/TilePattern";
+import { events, getEvent } from "@/data/events";
+import { getEventType, getVertical, toneSoft, toneText } from "@/data/verticals";
+import { longDate, timeRange } from "@/lib/dates";
+
+type Props = { params: Promise<{ slug: string }> };
+
+// Tells Next.js which event pages exist, so each one is pre-built as static HTML.
+export function generateStaticParams() {
+  return events.map((e) => ({ slug: e.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const event = getEvent(slug);
+  return event ? { title: event.title, description: event.summary } : { title: "Event not found" };
+}
+
+export default async function EventPage({ params }: Props) {
+  const { slug } = await params;
+  const event = getEvent(slug);
+  if (!event) notFound();
+
+  const type = getEventType(event.type);
+  const vertical = getVertical(event.vertical);
+  const sameDay = longDate(event.start) === longDate(event.end);
+
+  return (
+    <article>
+      {/* ---------- Header on a tinted band in the event's colour ---------- */}
+      <header className={toneSoft[type.tone]}>
+        <div className="container-page py-8 sm:py-12">
+          <Link href="/events" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+            <ArrowLeft className="size-4" aria-hidden /> All events
+          </Link>
+
+          <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+            <div>
+              <p className={`flex items-center gap-3 font-semibold ${toneText[type.tone]}`}>
+                <Tile tone={type.tone} shape={vertical.shape} size={48} />
+                {type.name} · {vertical.name}
+              </p>
+              <h1 className="h-display mt-4">{event.title}</h1>
+              <p className="mt-4 max-w-xl text-lg">{event.summary}</p>
+
+              {/* Date, time and place */}
+              <dl className="mt-7 grid gap-3 sm:grid-cols-3">
+                <div className="card p-4">
+                  <dt className="flex items-center gap-2 text-sm text-muted">
+                    <Calendar className="size-4" aria-hidden /> Date
+                  </dt>
+                  <dd className="mt-1 font-bold">
+                    {longDate(event.start)}
+                    {sameDay ? null : <span className="block text-sm font-normal text-muted">to {longDate(event.end)}</span>}
+                  </dd>
+                </div>
+                <div className="card p-4">
+                  <dt className="flex items-center gap-2 text-sm text-muted">
+                    <Clock className="size-4" aria-hidden /> Time
+                  </dt>
+                  <dd className="mt-1 font-bold">{timeRange(event.start, event.end)}</dd>
+                </div>
+                <div className="card p-4">
+                  <dt className="flex items-center gap-2 text-sm text-muted">
+                    {event.mode === "Online" ? <Video className="size-4" aria-hidden /> : <MapPin className="size-4" aria-hidden />}
+                    {event.mode === "Online" ? "Online" : "Venue"}
+                  </dt>
+                  <dd className="mt-1 font-bold">
+                    {event.venue}
+                    <span className="block text-sm font-normal text-muted">
+                      {event.mode === "Online" ? "Link sent after you register" : "RVCE campus"}
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              <div className="card p-4">
+                <TilePattern tone={type.tone} shape={vertical.shape} cells={18} />
+              </div>
+              <EventAction event={event} />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ---------- Body ---------- */}
+      <div className="container-page grid gap-12 py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+        <div className="space-y-12">
+          {event.recap ? (
+            <section aria-labelledby="recap-heading" className="card bg-green-soft p-6">
+              <p className="text-sm font-semibold text-green-t">Recap</p>
+              <h2 id="recap-heading" className="h-section mt-1">
+                {event.recap.headline}
+              </h2>
+              <p className="mt-3">{event.recap.body}</p>
+              <ul className="mt-4 space-y-2">
+                {event.recap.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2.5">
+                    <Tile tone="green" size={12} className="mt-1.5" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section aria-labelledby="about-heading">
+            <h2 id="about-heading" className="h-section">
+              About this event
+            </h2>
+            <div className="mt-3 max-w-2xl space-y-3 text-lg text-muted">
+              {event.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="agenda-heading">
+            <h2 id="agenda-heading" className="h-section">
+              Agenda
+            </h2>
+            <ol className="card mt-4 overflow-hidden">
+              {event.agenda.map((item) => (
+                <li key={item.time + item.label} className="grid grid-cols-[6rem_1fr] gap-4 border-t border-line px-5 py-3.5 first:border-t-0">
+                  <span className={`font-bold tabular-nums ${toneText[type.tone]}`}>{item.time}</span>
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <aside className="space-y-10">
+          <section aria-labelledby="speakers-heading">
+            <h2 id="speakers-heading" className="text-xl font-extrabold tracking-tight">
+              {event.speakers.length === 1 ? "Led by" : "Speakers"}
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {event.speakers.map((s) => (
+                <li key={s.name} className="flex items-center gap-3">
+                  <Tile tone={type.tone} shape={vertical.shape} size={44} />
+                  <div>
+                    <p className="font-bold">{s.name}</p>
+                    <p className="text-sm text-muted">{s.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {event.bring ? (
+            <section aria-labelledby="bring-heading">
+              <h2 id="bring-heading" className="text-xl font-extrabold tracking-tight">
+                What to bring
+              </h2>
+              <ul className="mt-4 space-y-2">
+                {event.bring.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5">
+                    <Tile tone={type.tone} size={12} className="mt-1.5" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </aside>
+      </div>
+
+      <section aria-labelledby="more-heading" className="container-page">
+        <h2 id="more-heading" className="h-section">
+          More events
+        </h2>
+        <div className="mt-4">
+          <RelatedEvents event={event} />
+        </div>
+      </section>
+    </article>
+  );
+}

@@ -1,0 +1,188 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { Search } from "lucide-react";
+import { pastEvents, upcomingEvents } from "@/data/events";
+import {
+  eventTypes,
+  getEventType,
+  getVertical,
+  verticals,
+  type EventTypeId,
+  type VerticalId,
+} from "@/data/verticals";
+import { useNow } from "@/lib/useNow";
+import { EventRow } from "./EventRow";
+import { Tile } from "./Tile";
+
+// The Events list with search and filters.
+// How filtering works: we keep four small pieces of state (search text, type,
+// vertical, upcoming or past) and on every render we filter the mock data array
+// with them. No server call is needed.
+
+const filterButton = (active: boolean) =>
+  `inline-flex min-h-10 items-center gap-2 rounded-tile border px-3 text-sm font-medium whitespace-nowrap transition-colors ${
+    active ? "border-fg bg-fg text-bg" : "border-line bg-bg text-fg hover:border-fg"
+  }`;
+
+export function EventsExplorer() {
+  // Links like /events?type=workshop or /events?vertical=cloud pre-select a filter.
+  const params = useSearchParams();
+  const startType = eventTypes.find((t) => t.id === params.get("type"))?.id ?? "all";
+  const startVertical = verticals.find((v) => v.id === params.get("vertical"))?.id ?? "all";
+
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState<EventTypeId | "all">(startType);
+  const [vertical, setVertical] = useState<VerticalId | "all">(startVertical);
+  const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
+
+  const now = useNow();
+  const pool = when === "upcoming" ? upcomingEvents(now) : pastEvents(now);
+
+  const q = query.trim().toLowerCase();
+  const results = pool.filter((e) => {
+    if (type !== "all" && e.type !== type) return false;
+    if (vertical !== "all" && e.vertical !== vertical) return false;
+    if (!q) return true;
+    const haystack = [e.title, e.summary, e.venue, getEventType(e.type).name, getVertical(e.vertical).name]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+
+  const hasFilters = q !== "" || type !== "all" || vertical !== "all";
+  const clear = () => {
+    setQuery("");
+    setType("all");
+    setVertical("all");
+  };
+
+  return (
+    <div>
+      {/* Search and upcoming / past switch */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <label htmlFor="event-search" className="sr-only">
+            Search events
+          </label>
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" aria-hidden />
+          <input
+            id="event-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name, venue or vertical"
+            className="h-12 w-full rounded-tile border border-line bg-bg pr-4 pl-11 text-base placeholder:text-muted hover:border-fg"
+          />
+        </div>
+
+        <div role="group" aria-label="Show upcoming or past events" className="flex rounded-tile border border-line p-1">
+          {(["upcoming", "past"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={when === value}
+              onClick={() => setWhen(value)}
+              className={`min-h-10 flex-1 rounded-lg px-4 text-sm font-semibold capitalize ${
+                when === value ? "bg-fg text-bg" : "text-muted hover:text-fg"
+              }`}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Colour = event type */}
+      <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-x-8">
+        <div>
+          <p id="type-label" className="text-sm font-semibold">
+            Colour is the event type
+          </p>
+          <div role="group" aria-labelledby="type-label" className="mt-2 flex flex-wrap gap-2">
+            <button type="button" aria-pressed={type === "all"} onClick={() => setType("all")} className={filterButton(type === "all")}>
+              All
+            </button>
+            {eventTypes.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={type === t.id}
+                onClick={() => setType(type === t.id ? "all" : t.id)}
+                className={filterButton(type === t.id)}
+              >
+                <Tile tone={t.tone} size={16} />
+                {t.plural}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Shape = vertical */}
+        <div className="min-w-0">
+          <p id="vertical-label" className="text-sm font-semibold">
+            Shape is the vertical
+          </p>
+          <div role="group" aria-labelledby="vertical-label" className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-pressed={vertical === "all"}
+              onClick={() => setVertical("all")}
+              className={filterButton(vertical === "all")}
+            >
+              All
+            </button>
+            {verticals.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={vertical === v.id}
+                onClick={() => setVertical(vertical === v.id ? "all" : v.id)}
+                className={filterButton(vertical === v.id)}
+              >
+                <Tile shape={v.shape} size={20} />
+                {v.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Results */}
+      <div className="mt-8 flex items-center justify-between gap-3">
+        <p aria-live="polite" className="text-sm text-muted">
+          Showing {results.length} {when} {results.length === 1 ? "event" : "events"}
+        </p>
+        {hasFilters ? (
+          <button type="button" onClick={clear} className="text-link min-h-11 text-sm">
+            Clear filters
+          </button>
+        ) : null}
+      </div>
+
+      {results.length > 0 ? (
+        <ul className="card mt-2 overflow-hidden">
+          {results.map((e) => (
+            <EventRow key={e.slug} event={e} past={when === "past"} />
+          ))}
+        </ul>
+      ) : (
+        <div className="card mt-2 flex flex-col items-center px-6 py-14 text-center">
+          <div className="flex gap-1.5" aria-hidden>
+            <Tile shape="ring" size={36} />
+            <Tile shape="dots" size={36} />
+            <Tile shape="dome" size={36} />
+          </div>
+          <p className="mt-4 text-lg font-bold">No events match that</p>
+          <p className="mt-1 text-muted">Try a different word, or clear the filters to see everything.</p>
+          {hasFilters ? (
+            <button type="button" onClick={clear} className="btn btn-outline mt-5">
+              Clear filters
+            </button>
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
+}

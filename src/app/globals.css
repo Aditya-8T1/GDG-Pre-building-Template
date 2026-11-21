@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Dark styles apply when <html data-theme="dark">. The theme toggle sets that attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens ----------
+   Every colour on the site comes from these variables.
+   Light values live on :root, dark values override them below. */
+:root {
+  /* The four Google colours. These never change between themes. */
+  --g-blue: #4285f4;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc04;
+  --g-green: #34a853;
+
+  /* Surfaces and text */
+  --bg: #ffffff;
+  --card: #ffffff;
+  --tile: #f1f3f4;
+  --shape: #9aa0a6;
+  --line: #dadce0;
+  --fg: #1f1f1f;
+  --muted: #5f6368;
+
+  /* Coloured text: darker shades so they pass contrast on white */
+  --blue-t: #1967d2;
+  --red-t: #c5221f;
+  --yellow-t: #8a5a00;
+  --green-t: #137333;
+
+  /* Soft tinted backgrounds */
+  --blue-soft: #e8f0fe;
+  --red-soft: #fce8e6;
+  --yellow-soft: #fef7e0;
+  --green-soft: #e6f4ea;
+
+  /* Main call-to-action button */
+  --cta: #1a73e8;
+  --cta-fg: #ffffff;
+  --danger: #d93025;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1114;
+  --card: #1a1d22;
+  --tile: #23272d;
+  --shape: #5a606a;
+  --line: #2a2e33;
+  --fg: #e8eaed;
+  --muted: #9aa0a6;
+
+  /* Google's lighter tints, made for dark backgrounds */
+  --blue-t: #8ab4f8;
+  --red-t: #f28b82;
+  --yellow-t: #fdd663;
+  --green-t: #81c995;
+
+  --blue-soft: #151b27;
+  --red-soft: #261918;
+  --yellow-soft: #252013;
+  --green-soft: #152018;
+
+  --cta: #8ab4f8;
+  --cta-fg: #0f1114;
+  --danger: #f28b82;
+
+  color-scheme: dark;
+}
+
+/* Expose the tokens to Tailwind, so classes like bg-card or text-muted work. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-tile: var(--tile);
+  --color-shape: var(--shape);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-blue-t: var(--blue-t);
+  --color-red-t: var(--red-t);
+  --color-yellow-t: var(--yellow-t);
+  --color-green-t: var(--green-t);
+  --color-blue-soft: var(--blue-soft);
+  --color-red-soft: var(--red-soft);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-green-soft: var(--green-soft);
+  --color-g-blue: var(--g-blue);
+  --color-g-red: var(--g-red);
+  --color-g-yellow: var(--g-yellow);
+  --color-g-green: var(--g-green);
+  --color-cta: var(--cta);
+  --color-cta-fg: var(--cta-fg);
+  --color-danger: var(--danger);
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-tile: 12px;
+  --radius-card: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* One visible focus ring for keyboard users, everywhere. */
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Reusable pieces ---------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-tile px-5 text-sm font-semibold transition-transform duration-150 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-fg text-bg hover:opacity-90;
+  }
+  .btn-cta {
+    @apply bg-cta text-cta-fg hover:opacity-90;
+  }
+  .btn-outline {
+    @apply border border-line bg-bg text-fg hover:border-fg;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-card;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs whitespace-nowrap text-muted;
+  }
+
+  .text-link {
+    @apply font-semibold text-blue-t underline-offset-4 hover:underline;
+  }
+
+  .h-display {
+    @apply text-[2.6rem] leading-[1.03] font-extrabold tracking-[-0.035em] sm:text-6xl;
+  }
+  .h-section {
+    @apply text-2xl font-extrabold tracking-tight sm:text-3xl;
+  }
+}

@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { HeroMosaic } from "@/components/HeroMosaic";
+import { HomeEvents } from "@/components/HomeEvents";
+import { Tile } from "@/components/Tile";
+import { site, socials } from "@/data/site";
+import { team } from "@/data/team";
+import { getVertical } from "@/data/verticals";
+
+export default function HomePage() {
+  const leads = team.filter((m) => m.group !== "members").slice(0, 6);
+
+  return (
+    <>
+      {/* ---------- Hero ---------- */}
+      <section className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div>
+          <p className="tag text-fg">
+            <span className="size-2 rounded-full bg-g-green" aria-hidden />
+            Registrations open for DevFest 26
+          </p>
+
+          {/* PLACEHOLDER HEADLINE: rewrite this in your own words. */}
+          <h1 className="h-display mt-5">
+            Many parts.
+            <br />
+            One <span className="text-blue-t">community</span>
+            <br />
+            of builders.
+          </h1>
+
+          <p className="mt-5 max-w-md text-lg text-muted">
+            Eight verticals, four kinds of events, one place to learn, build and ship. Every tile here is
+            something we run.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={site.joinUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+              Join the community
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link href="/events" className="text-link inline-flex min-h-11 items-center gap-1.5">
+              Explore events <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-sm lg:max-w-none">
+          <HeroMosaic />
+          <p className="mt-3 text-sm text-muted">
+            Colour is the event type. Shape is the vertical. Hover or tap a tile.
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- Next event, recap, upcoming list ---------- */}
+      <HomeEvents />
+
+      {/* ---------- Team teaser and community links ---------- */}
+      <section className="container-page mt-12 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <div className="card flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight">The people behind it</h2>
+            <Link href="/team" className="text-link mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm">
+              Meet the team <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <ul className="flex gap-1.5" aria-label="Some of the team">
+            {leads.map((m) => (
+              <li key={m.name}>
+                <Tile tone={m.tone} shape={getVertical(m.vertical).shape} size={40} label={`${m.name}, ${m.role}`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="card p-5 sm:p-6">
+          <h2 className="text-xl font-extrabold tracking-tight">Stay connected</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-5">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
+                >
+                  {s.label} ↗<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}

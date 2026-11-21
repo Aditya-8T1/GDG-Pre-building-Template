@@ -149,7 +149,8 @@ export function TeamExplorer() {
             className={button(vertical === v.id)}
           >
             <Tile shape={v.shape} size={20} />
-            {v.name}
+            <span aria-hidden>{v.short}</span>
+            <span className="sr-only">{v.name}</span>
           </button>
         ))}
       </div>

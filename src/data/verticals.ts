@@ -26,19 +26,20 @@ export type VerticalId =
 export type Vertical = {
   id: VerticalId;
   name: string;
+  short: string; // used on filter buttons, where space is tight
   shape: Shape;
   blurb: string;
 };
 
 export const verticals: Vertical[] = [
-  { id: "dev", name: "Development", shape: "square", blurb: "Web, Android and everything that ships." },
-  { id: "aiml", name: "AI / ML", shape: "circle", blurb: "Models, data and the Gemini API." },
-  { id: "cloud", name: "Cloud", shape: "dome", blurb: "Firebase, Google Cloud and deployment." },
-  { id: "research", name: "Research", shape: "ring", blurb: "Reading papers and writing our own." },
-  { id: "cp", name: "Competitive Programming", shape: "triangle", blurb: "Contests, ladders and problem solving." },
-  { id: "security", name: "Cybersecurity", shape: "quarter", blurb: "CTFs and how things break." },
-  { id: "oss", name: "Open Source", shape: "dots", blurb: "First pull requests and beyond." },
-  { id: "events", name: "Events", shape: "stripes", blurb: "The people who make it all happen." },
+  { id: "dev", name: "Development", short: "Dev", shape: "square", blurb: "Web, Android and everything that ships." },
+  { id: "aiml", name: "AI / ML", short: "AI / ML", shape: "circle", blurb: "Models, data and the Gemini API." },
+  { id: "cloud", name: "Cloud", short: "Cloud", shape: "dome", blurb: "Firebase, Google Cloud and deployment." },
+  { id: "research", name: "Research", short: "Research", shape: "ring", blurb: "Reading papers and writing our own." },
+  { id: "cp", name: "Competitive Programming", short: "CP", shape: "triangle", blurb: "Contests, ladders and problem solving." },
+  { id: "security", name: "Cybersecurity", short: "Security", shape: "quarter", blurb: "CTFs and how things break." },
+  { id: "oss", name: "Open Source", short: "Open Source", shape: "dots", blurb: "First pull requests and beyond." },
+  { id: "events", name: "Events", short: "Events", shape: "stripes", blurb: "The people who make it all happen." },
 ];
 
 export type EventTypeId = "workshop" | "hackathon" | "talk" | "community";

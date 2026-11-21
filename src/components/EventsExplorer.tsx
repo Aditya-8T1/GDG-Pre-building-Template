@@ -105,7 +105,7 @@ export function EventsExplorer() {
       </div>
 
       {/* Colour = event type */}
-      <div className="mt-6 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-x-8">
+      <div className="mt-5 grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-x-8">
         <div>
           <p id="type-label" className="text-sm font-semibold">
             Colour is the event type
@@ -167,7 +167,8 @@ export function EventsExplorer() {
                 className={filterButton(vertical === v.id)}
               >
                 <Tile shape={v.shape} size={20} />
-                {v.name}
+                <span aria-hidden>{v.short}</span>
+                <span className="sr-only">{v.name}</span>
               </button>
             ))}
           </div>
@@ -175,7 +176,7 @@ export function EventsExplorer() {
       </div>
 
       {/* Results */}
-      <div className="mt-8 flex items-center justify-between gap-3">
+      <div className="mt-5 flex items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm text-muted">
           Showing {results.length} {when === "upcoming" ? "upcoming" : "past"} {results.length === 1 ? "event" : "events"}
         </p>

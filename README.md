@@ -31,6 +31,7 @@ _Add screenshots here before submitting: Home, Events and Team, in light and dar
 - [Next.js](https://nextjs.org) (App Router) and [React](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com)
 - TypeScript
+- [Motion](https://motion.dev) for the animations that depend on state
 
 There is no backend. All content is mock data in `src/data/`, and every page is pre-built as static HTML.
 
@@ -68,10 +69,31 @@ The design tokens (colours for both themes, fonts, corner sizes) are in `src/app
 - **Sample content only.** Every name, event and link is made up.
 - **GDG brand.** Built around the four Google colours. The logo slot in the navbar is a plain placeholder until the official asset is shared.
 
+## Motion
+
+Every animation moves or fades an element and nothing else, so the browser can run it without re-doing page layout. That keeps scrolling at a steady 60 frames per second, including with the processor slowed four times in testing.
+
+| Where | What happens | Built with |
+| --- | --- | --- |
+| Every page | Headings and hero content rise in on load | CSS |
+| Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
+| Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
+| Hero mosaic | Tiles pop in, trade places every few seconds, and drift apart on scroll (desktop) | Motion |
+| Countdown | Numbers roll when they change | Motion |
+| Events | Rows slide into place when you filter; the Upcoming and Memories views crossfade | Motion |
+| Opening an event | The event's tile travels from the list into the page header | View Transitions |
+| Team | Cards reshuffle when you filter and tilt toward the pointer (desktop) | Motion |
+
+- **Reduced motion.** If the device asks for less motion, movement is switched off and only gentle fades remain.
+- **Phones.** Scroll drift and card tilt are desktop only. Phones keep the load-in, the countdown and the list animations.
+- **Idle work stops when unseen.** The mosaic stops swapping when it is off screen or the tab is hidden.
+- **Nothing depends on JavaScript to be visible.** Content is in the HTML first, and animation is added on top.
+
 ## Credits
 
 - Font: [Figtree](https://fonts.google.com/specimen/Figtree) by Erik Kennedy, SIL Open Font License, loaded through [Fontsource](https://fontsource.org)
 - Icons: [Lucide](https://lucide.dev), ISC License
+- Animation: [Motion](https://motion.dev), MIT License
 - All tile shapes and patterns are original and drawn in code. The site uses no photos or third-party artwork.
 
 This is a student project for a community design challenge. It is not an official Google website.

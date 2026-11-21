@@ -1,10 +1,12 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { groups, team, type Member } from "@/data/team";
 import { getVertical, toneSoft, toneText, verticals, type VerticalId } from "@/data/verticals";
 import { Avatar } from "./Avatar";
 import { Tile } from "./Tile";
+import { Tilt } from "./Tilt";
 
 // Hover border per tone. Written out in full so Tailwind can find the classes.
 const hoverBorder = {
@@ -55,7 +57,7 @@ function Portrait({ member, size }: { member: Member; size: number }) {
 // Core team: a large tinted card with room for the bio.
 function FeatureCard({ member }: { member: Member }) {
   return (
-    <li className={`group card flex flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
+    <Tilt className={`group card flex h-full flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
       <Portrait member={member} size={88} />
       <h3 className="mt-6 text-2xl leading-tight font-extrabold tracking-tight">{member.name}</h3>
       <p className={`font-semibold ${toneText[member.tone]}`}>{member.role}</p>
@@ -67,15 +69,16 @@ function FeatureCard({ member }: { member: Member }) {
       <div className="mt-auto pt-3">
         <ProfileLinks member={member} />
       </div>
-    </li>
+    </Tilt>
   );
 }
 
 // Vertical leads: a standard card.
 function LeadCard({ member }: { member: Member }) {
   return (
-    <li
-      className={`group card flex flex-col p-5 transition-[transform,border-color] duration-200 hover:-translate-y-1 ${hoverBorder[member.tone]}`}
+    <Tilt
+      max={5}
+      className={`reveal group card flex h-full flex-col p-5 transition-colors duration-200 ${hoverBorder[member.tone]}`}
     >
       <div className="flex items-start justify-between gap-3">
         <Portrait member={member} size={64} />
@@ -91,14 +94,14 @@ function LeadCard({ member }: { member: Member }) {
       <div className="mt-auto pt-3">
         <ProfileLinks member={member} />
       </div>
-    </li>
+    </Tilt>
   );
 }
 
 // Members: a compact row, so a long list stays quick to scan.
 function MemberRow({ member }: { member: Member }) {
   return (
-    <li className={`group card flex min-w-0 items-center gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
+    <div className={`reveal group card flex h-full min-w-0 items-center gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
       <Portrait member={member} size={48} />
       <div className="min-w-0 flex-1">
         <h3 className="truncate font-extrabold tracking-tight">{member.name}</h3>
@@ -110,7 +113,7 @@ function MemberRow({ member }: { member: Member }) {
           {member.building}
         </p>
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -169,10 +172,23 @@ export function TeamExplorer() {
               {group.title}
             </h2>
             <p className="mt-1 text-muted">{group.note}</p>
-            <ul className={`mt-5 ${grid}`}>
-              {members.map((m) => (
-                <Card key={m.name} member={m} />
-              ))}
+            {/* Filtering: people who no longer match fade out, the rest slide into place. */}
+            <ul className={`relative mt-5 ${grid}`}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {members.map((m) => (
+                  <motion.li
+                    key={m.name}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.22, layout: { type: "spring", stiffness: 420, damping: 38 } }}
+                    className="min-w-0"
+                  >
+                    <Card member={m} />
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ul>
           </section>
         );

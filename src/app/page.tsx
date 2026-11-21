@@ -15,13 +15,13 @@ export default function HomePage() {
       {/* ---------- Hero ---------- */}
       <section className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <p className="tag text-fg">
+          <p className="enter tag text-fg">
             <span className="size-2 rounded-full bg-g-green" aria-hidden />
             Registrations open for Hack the Block
           </p>
 
           {/* PLACEHOLDER HEADLINE: rewrite this in your own words. */}
-          <h1 className="h-display mt-5">
+          <h1 className="enter h-display mt-5" style={{ "--i": 1 } as React.CSSProperties}>
             Many parts.
             <br />
             One <span className="text-blue-t">community</span>
@@ -29,12 +29,12 @@ export default function HomePage() {
             of builders.
           </h1>
 
-          <p className="mt-5 max-w-md text-lg text-muted">
+          <p className="enter mt-5 max-w-md text-lg text-muted" style={{ "--i": 2 } as React.CSSProperties}>
             Eight verticals, four kinds of events, one place to learn, build and ship. Every tile here is
             something we run.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="enter mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ "--i": 3 } as React.CSSProperties}>
             <a href={site.joinUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
               Join the community
               <span className="sr-only"> (opens in a new tab)</span>
@@ -47,7 +47,7 @@ export default function HomePage() {
 
         <div className="mx-auto w-full max-w-sm lg:max-w-none">
           <HeroMosaic />
-          <p className="mt-3 text-sm text-muted">
+          <p className="enter mt-3 text-sm text-muted" style={{ "--i": 9 } as React.CSSProperties}>
             Each coloured tile is an upcoming event. Colour is its type, shape is its vertical.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function HomePage() {
 
       {/* ---------- Team teaser ---------- */}
       <section className="container-page mt-4">
-        <div className="card flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
+        <div className="reveal card flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">The people behind it</h2>
             <p className="mt-1 text-muted">Three core members, eight vertical leads and a lot of builders.</p>

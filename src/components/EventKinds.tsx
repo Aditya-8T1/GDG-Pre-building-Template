@@ -20,7 +20,7 @@ export function EventKinds() {
       {eventTypes.map((type, i) => {
         const next = upcoming.find((e) => e.type === type.id);
         return (
-          <li key={type.id}>
+          <li key={type.id} className="reveal" style={{ "--i": i } as React.CSSProperties}>
             <Link
               href={`/events?type=${type.id}`}
               className={`group relative flex h-full min-h-64 flex-col overflow-hidden rounded-card p-5 ${toneSoft[type.tone]}`}

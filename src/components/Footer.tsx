@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-line">
       <div className="container-page pt-14 sm:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
-          <div>
+          <div className="reveal">
             <p className="h-display">
               Come build
               <br />
@@ -26,7 +26,7 @@ export function Footer() {
           </div>
 
           {/* Every vertical, one small tile each. Each tile opens that vertical's events. */}
-          <div>
+          <div className="reveal" style={{ "--i": 1 } as React.CSSProperties}>
             <p className="text-sm text-muted">Browse by vertical</p>
             <ul aria-label="Browse events by vertical" className="mt-3 grid w-max grid-cols-4 gap-2">
               {verticals.map((v, i) => (

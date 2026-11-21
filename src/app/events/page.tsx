@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   return (
     <div className="container-page py-10 sm:py-12">
-      <h1 className="h-display">Events</h1>
-      <p className="mt-4 max-w-xl text-lg text-muted">
+      <h1 className="enter h-display">Events</h1>
+      <p className="enter mt-4 max-w-xl text-lg text-muted" style={{ "--i": 1 } as React.CSSProperties}>
         See what is coming up, or switch to Memories to relive what we have already run.
       </p>
 

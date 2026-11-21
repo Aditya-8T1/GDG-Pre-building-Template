@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { groups, team, type Member } from "@/data/team";
 import { getVertical, toneText, verticals, type VerticalId } from "@/data/verticals";
+import { Avatar } from "./Avatar";
 import { Tile } from "./Tile";
 
 // Hover border per tone. Written out in full so Tailwind can find the classes.
@@ -21,13 +22,11 @@ function MemberCard({ member }: { member: Member }) {
       className={`group card flex flex-col p-5 transition-[transform,border-color] duration-200 hover:-translate-y-1 ${hoverBorder[member.tone]}`}
     >
       <div className="flex items-start justify-between gap-3">
-        {/* The tile stands in for a photo: its shape is the person's vertical. */}
-        <Tile
-          tone={member.tone}
-          shape={vertical.shape}
-          size={64}
-          className="transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
-        />
+        {/* Initials stand in for a photo. The small tile is the person's vertical. */}
+        <span className="relative transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
+          <Avatar name={member.name} tone={member.tone} size={64} />
+          <Tile shape={vertical.shape} size={26} className="absolute -right-2 -bottom-2 rounded-lg ring-[3px] ring-card" />
+        </span>
         <span className="tag">{vertical.name}</span>
       </div>
 

@@ -30,7 +30,7 @@ export const team: Member[] = [
   { name: "Vikram Shetty", role: "CP Lead", vertical: "cp", group: "leads", tone: "red", bio: "Thinks in edge cases. Sleeps after the contest ends.", building: "a six-week problem ladder", links: links("vikram") },
   { name: "Nikhil Bhat", role: "Cybersecurity Lead", vertical: "security", group: "leads", tone: "red", bio: "Breaks things politely, then explains how to fix them.", building: "beginner CTF challenges", links: links("nikhil") },
   { name: "Sana Qureshi", role: "Open Source Lead", vertical: "oss", group: "leads", tone: "green", bio: "Has helped more first pull requests land than anyone on campus.", building: "a list of good first issues", links: links("sana") },
-  { name: "Neha Joshi", role: "Events Lead", vertical: "events", group: "leads", tone: "yellow", bio: "Can find a free auditorium in any week of the semester.", building: "the DevFest run sheet", links: links("neha") },
+  { name: "Neha Joshi", role: "Events Lead", vertical: "events", group: "leads", tone: "yellow", bio: "Can find a free auditorium in any week of the semester.", building: "the Hack the Block run sheet", links: links("neha") },
 
   { name: "Ishaan Verma", role: "Android Developer", vertical: "dev", group: "members", tone: "green", bio: "Compose convert. Will show you his app.", building: "a mess menu app", links: links("ishaan") },
   { name: "Keerthi Gowda", role: "Frontend Developer", vertical: "dev", group: "members", tone: "yellow", bio: "Counts pixels so you do not have to.", building: "accessible form components", links: links("keerthi") },
@@ -41,7 +41,7 @@ export const team: Member[] = [
   { name: "Varun Kamath", role: "Problem Setter", vertical: "cp", group: "members", tone: "blue", bio: "Writes problems that look easy.", building: "week three of the ladder", links: links("varun") },
   { name: "Siddharth Rao", role: "Security Analyst", vertical: "security", group: "members", tone: "yellow", bio: "Reads the fine print in every protocol.", building: "a web security checklist", links: links("siddharth") },
   { name: "Ananya Hebbar", role: "Maintainer", vertical: "oss", group: "members", tone: "blue", bio: "Reviews pull requests with kindness.", building: "docs for a club project", links: links("ananya") },
-  { name: "Dhruv Malhotra", role: "Design and Media", vertical: "events", group: "members", tone: "red", bio: "Makes the posters you stop to read.", building: "the DevFest identity", links: links("dhruv") },
+  { name: "Dhruv Malhotra", role: "Design and Media", vertical: "events", group: "members", tone: "red", bio: "Makes the posters you stop to read.", building: "the Hack the Block identity", links: links("dhruv") },
 ];
 
 export const groups: { id: Member["group"]; title: string; note: string }[] = [

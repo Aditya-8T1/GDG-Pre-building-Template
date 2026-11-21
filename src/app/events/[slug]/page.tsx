@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, MapPin, Video } from "lucide-react";
+import { Avatar } from "@/components/Avatar";
 import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
 import { Tile } from "@/components/Tile";
 import { TilePattern } from "@/components/TilePattern";
@@ -146,7 +147,7 @@ export default async function EventPage({ params }: Props) {
             <ul className="mt-4 space-y-3">
               {event.speakers.map((s) => (
                 <li key={s.name} className="flex items-center gap-3">
-                  <Tile tone={type.tone} shape={vertical.shape} size={44} />
+                  <Avatar name={s.name} tone={type.tone} size={44} />
                   <div>
                     <p className="font-bold">{s.name}</p>
                     <p className="text-sm text-muted">{s.role}</p>

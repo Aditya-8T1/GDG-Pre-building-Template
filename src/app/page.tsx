@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Avatar } from "@/components/Avatar";
 import { HeroMosaic } from "@/components/HeroMosaic";
 import { HomeEvents } from "@/components/HomeEvents";
-import { Tile } from "@/components/Tile";
 import { site, socials } from "@/data/site";
 import { team } from "@/data/team";
-import { getVertical } from "@/data/verticals";
 
 export default function HomePage() {
-  const leads = team.filter((m) => m.group !== "members").slice(0, 6);
+  const shown = team.slice(0, 5);
 
   return (
     <>
@@ -17,7 +16,7 @@ export default function HomePage() {
         <div>
           <p className="tag text-fg">
             <span className="size-2 rounded-full bg-g-green" aria-hidden />
-            Registrations open for DevFest 26
+            Registrations open for Hack the Block
           </p>
 
           {/* PLACEHOLDER HEADLINE: rewrite this in your own words. */}
@@ -65,12 +64,18 @@ export default function HomePage() {
               Meet the team <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <ul className="flex gap-1.5" aria-label="Some of the team">
-            {leads.map((m) => (
-              <li key={m.name}>
-                <Tile tone={m.tone} shape={getVertical(m.vertical).shape} size={40} label={`${m.name}, ${m.role}`} />
+          <ul className="flex items-center pl-1" aria-label="Some of the team">
+            {shown.map((m) => (
+              <li key={m.name} className="-ml-1">
+                <Avatar name={m.name} tone={m.tone} size={46} className="ring-[3px] ring-card" />
               </li>
             ))}
+            <li className="-ml-1">
+              <span className="inline-flex size-[46px] items-center justify-center rounded-[10px] bg-tile text-sm font-bold ring-[3px] ring-card">
+                +{team.length - shown.length}
+                <span className="sr-only"> more people</span>
+              </span>
+            </li>
           </ul>
         </div>
 

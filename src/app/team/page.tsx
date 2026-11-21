@@ -12,8 +12,8 @@ export default function TeamPage() {
     <div className="container-page py-12 sm:py-16">
       <h1 className="h-display">Team</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        The students who plan the sessions, review the pull requests and book the auditorium. Each person
-        wears the shape of their vertical.
+        The students who plan the sessions, review the pull requests and book the auditorium. The small tile on each card
+        shows their vertical.
       </p>
 
       <div className="mt-8">

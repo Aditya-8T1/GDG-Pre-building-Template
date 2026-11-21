@@ -24,8 +24,8 @@ export type GdgEvent = {
 
 export const events: GdgEvent[] = [
   {
-    slug: "devfest-rvce-26",
-    title: "DevFest RVCE 26",
+    slug: "hack-the-block",
+    title: "Hack the Block",
     type: "hackathon",
     vertical: "dev",
     start: "2026-12-12T10:00:00+05:30",
@@ -34,7 +34,7 @@ export const events: GdgEvent[] = [
     mode: "In person",
     summary: "24 hours, one campus, and whatever you can build by sunrise.",
     about: [
-      "DevFest is our biggest event of the year. Teams of two to four get 24 hours to build something real, with mentors from every vertical on the floor through the night.",
+      "Hack the Block is our biggest event of the year. Teams of two to four get 24 hours to build something real, with mentors from every vertical on the floor through the night.",
       "You do not need a finished idea to sign up. Problem statements open at kick-off, and there is a beginner track for first-time hackers.",
     ],
     agenda: [
@@ -49,7 +49,7 @@ export const events: GdgEvent[] = [
       { name: "Rohan Kulkarni", role: "Head mentor" },
     ],
     bring: ["Laptop and charger", "College ID", "A teammate, or find one there"],
-    registerUrl: "https://example.com/register/devfest-rvce-26",
+    registerUrl: "https://example.com/register/hack-the-block",
   },
   {
     slug: "firebase-101",

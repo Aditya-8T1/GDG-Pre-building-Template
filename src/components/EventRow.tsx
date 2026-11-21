@@ -38,7 +38,7 @@ export function EventRow({ event, past = false }: { event: GdgEvent; past?: bool
         </p>
 
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-bold sm:text-base">{event.title}</p>
+          <p className="text-[15px] leading-snug font-bold sm:text-base">{event.title}</p>
           <p className="truncate text-sm text-muted">
             <span className="sm:hidden">
               {dayOfMonth(event.start)} {shortMonth(event.start)} ·{" "}

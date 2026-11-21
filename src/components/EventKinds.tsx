@@ -48,7 +48,7 @@ export function EventKinds() {
                       <span className="block text-muted">
                         Next · {dayOfMonth(next.start)} {shortMonth(next.start)}
                       </span>
-                      <span className="block truncate font-bold">{next.title}</span>
+                      <span className="block leading-snug font-bold">{next.title}</span>
                     </span>
                   </>
                 ) : (

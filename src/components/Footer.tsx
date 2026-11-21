@@ -7,39 +7,48 @@ import { Tile } from "./Tile";
 const tones: Exclude<Tone, "neutral">[] = ["blue", "red", "yellow", "green"];
 
 // The footer closes the page the way the hero mosaic opens it:
-// one big line, then all eight verticals as a row of tiles.
+// one big line, with all eight verticals as a small block of tiles.
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-line">
       <div className="container-page pt-14 sm:pt-20">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <p className="h-display max-w-xl">
-            Come build
-            <br />
-            with us.
-          </p>
-          <a href={site.joinUrl} target="_blank" rel="noreferrer" className="btn btn-cta">
-            Join the community
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
+          <div>
+            <p className="h-display">
+              Come build
+              <br />
+              with us.
+            </p>
+            <a href={site.joinUrl} target="_blank" rel="noreferrer" className="btn btn-cta mt-6">
+              Join the community
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
 
-        {/* Every vertical, one tile each. Each tile opens that vertical's events. */}
-        <ul aria-label="Browse events by vertical" className="mt-10 grid grid-cols-4 gap-2 sm:grid-cols-8 sm:gap-3">
-          {verticals.map((v, i) => (
-            <li key={v.id}>
-              <Link href={`/events?vertical=${v.id}`} className="group block rounded-tile">
-                <Tile
-                  tone={tones[i % tones.length]}
-                  shape={v.shape}
-                  size={58}
-                  className="h-auto w-full transition-transform duration-200 group-hover:-translate-y-1 group-focus-visible:-translate-y-1"
-                />
-                <span className="mt-2 block text-xs leading-tight text-muted group-hover:text-fg">{v.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+          {/* Every vertical, one small tile each. Each tile opens that vertical's events. */}
+          <div>
+            <p className="text-sm text-muted">Browse by vertical</p>
+            <ul aria-label="Browse events by vertical" className="mt-3 grid w-max grid-cols-4 gap-2">
+              {verticals.map((v, i) => (
+                <li key={v.id} className="group relative">
+                  <Link
+                    href={`/events?vertical=${v.id}`}
+                    aria-label={`${v.name} events`}
+                    className="block rounded-tile transition-transform duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+                  >
+                    <Tile tone={tones[i % tones.length]} shape={v.shape} size={52} />
+                  </Link>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max -translate-x-1/2 rounded-lg bg-fg px-2.5 py-1 text-xs font-semibold text-bg group-focus-within:block group-hover:block"
+                  >
+                    {v.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {/* Pages and community links on one quiet line */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-t border-line py-4 text-sm">

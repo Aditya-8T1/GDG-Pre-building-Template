@@ -8,6 +8,8 @@ import { themeInitScript } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
+  // The live address. Link previews need it to find the preview image.
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.shortName}` },
   description: site.description,
 };

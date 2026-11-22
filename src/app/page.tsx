@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { EventKinds } from "@/components/EventKinds";
+import { HeroChip } from "@/components/HeroChip";
 import { HeroMosaic } from "@/components/HeroMosaic";
 import { PageTransition } from "@/components/PageTransition";
 import { HomeEvents } from "@/components/HomeEvents";
@@ -18,10 +19,7 @@ export default function HomePage() {
       {/* ---------- Hero ---------- */}
       <section className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <p className="enter tag text-fg">
-            <span className="size-2 rounded-full bg-g-green" aria-hidden />
-            Registrations open for Hack the Block
-          </p>
+          <HeroChip />
 
           {/* PLACEHOLDER HEADLINE: rewrite this in your own words. */}
           <h1 className="h-display mt-5">

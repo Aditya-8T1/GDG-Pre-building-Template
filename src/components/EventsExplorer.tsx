@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { pastEvents, upcomingEvents } from "@/data/events";
 import {
@@ -14,35 +14,73 @@ import {
   type VerticalId,
 } from "@/data/verticals";
 import { useNow } from "@/lib/useNow";
+import { useShowKey } from "@/lib/useShowKey";
 import { EventRow, eventRowItemClass } from "./EventRow";
 import { MemoryBlock } from "./MemoryBlock";
 import { Tile } from "./Tile";
 
 // The Events list with search and filters.
-// How filtering works: we keep four small pieces of state (search text, type,
-// vertical, upcoming or memories) and on every render we filter the mock data array
-// with them. No server call is needed.
+// How filtering works: four choices (search text, type, vertical, upcoming or
+// memories) live in the page address. On every render we read them and filter
+// the mock data array. No server call is needed.
 
 const filterButton = (active: boolean) =>
   `inline-flex min-h-10 items-center gap-2 rounded-tile border px-3 text-sm font-medium whitespace-nowrap transition-colors ${
     active ? "border-fg bg-fg text-bg" : "border-line bg-bg text-fg hover:border-fg"
   }`;
 
+// Writes filter choices into the page address (for example /events?type=talk&q=lab)
+// without reloading or adding a history entry. Passing null removes a parameter.
+function writeParams(updates: Record<string, string | null>) {
+  const params = new URLSearchParams(window.location.search);
+  for (const [key, value] of Object.entries(updates)) {
+    if (value) params.set(key, value);
+    else params.delete(key);
+  }
+  const query = params.toString();
+  window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+}
+
 export function EventsExplorer() {
-  // Links like /events?type=workshop or /events?vertical=cloud pre-select a filter.
+  // The page address is the single source of truth for the filters.
+  // Because of that: the back button restores them, a filtered view can be shared
+  // as a link, and any link into this page (like a mosaic tile) always wins.
   const params = useSearchParams();
-  const startType = eventTypes.find((t) => t.id === params.get("type"))?.id ?? "all";
-  const startVertical = verticals.find((v) => v.id === params.get("vertical"))?.id ?? "all";
-
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState<EventTypeId | "all">(startType);
-  const [vertical, setVertical] = useState<VerticalId | "all">(startVertical);
+  const type: EventTypeId | "all" = eventTypes.find((t) => t.id === params.get("type"))?.id ?? "all";
+  const vertical: VerticalId | "all" = verticals.find((v) => v.id === params.get("vertical"))?.id ?? "all";
   // Two views: upcoming events as a list, or past events as "memories" with photos.
-  // /events?view=memories opens the second one directly.
-  const [when, setWhen] = useState<"upcoming" | "past">(params.get("view") === "memories" ? "past" : "upcoming");
-  // On phones the eight vertical filters are folded away until asked for.
-  const [showVerticals, setShowVerticals] = useState(startVertical !== "all");
+  const when: "upcoming" | "past" = params.get("view") === "memories" ? "past" : "upcoming";
 
+  const setType = (value: EventTypeId | "all") => writeParams({ type: value === "all" ? null : value });
+  const setVertical = (value: VerticalId | "all") => writeParams({ vertical: value === "all" ? null : value });
+  const setWhen = (value: "upcoming" | "past") => writeParams({ view: value === "past" ? "memories" : null });
+
+  // The search box keeps its own copy of the text so typing stays instant.
+  // The address is updated a moment after typing stops. "pending" holds a value we
+  // have written that the address has not caught up with yet; until it does, we
+  // ignore the address so it cannot overwrite what is being typed.
+  const urlQuery = params.get("q") ?? "";
+  const [query, setQueryText] = useState(urlQuery);
+  const [pending, setPending] = useState<string | null>(null);
+  if (pending !== null) {
+    if (urlQuery === pending) setPending(null);
+  } else if (urlQuery !== query) {
+    setQueryText(urlQuery); // the address changed from outside: back button or a link
+  }
+  const writeTimer = useRef<number | undefined>(undefined);
+  const setQuery = (value: string) => {
+    setQueryText(value);
+    setPending(value);
+    window.clearTimeout(writeTimer.current);
+    writeTimer.current = window.setTimeout(() => writeParams({ q: value || null }), 250);
+  };
+
+  // On phones the eight vertical filters are folded away until asked for.
+  const [verticalsOpened, setVerticalsOpened] = useState(false);
+  const showVerticals = verticalsOpened || vertical !== "all";
+  const setShowVerticals = setVerticalsOpened;
+
+  const showKey = useShowKey(); // rebuilds the animated list when the page is shown again
   const now = useNow();
   const pool = when === "upcoming" ? upcomingEvents(now) : pastEvents(now);
 
@@ -59,9 +97,10 @@ export function EventsExplorer() {
 
   const hasFilters = q !== "" || type !== "all" || vertical !== "all";
   const clear = () => {
-    setQuery("");
-    setType("all");
-    setVertical("all");
+    window.clearTimeout(writeTimer.current);
+    setQueryText("");
+    setPending("");
+    writeParams({ q: null, type: null, vertical: null });
   };
 
   return (
@@ -198,7 +237,7 @@ export function EventsExplorer() {
       </div>
 
       {/* Switching between Upcoming and Memories fades one view out, then the other in. */}
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence key={showKey} mode="wait" initial={false}>
         <motion.div
           key={when}
           initial={{ opacity: 0, y: 16 }}

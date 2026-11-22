@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useSecondTick } from "@/lib/useNow";
+import { useShowKey } from "@/lib/useShowKey";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -10,9 +11,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 // a departure board. The "key" tells Motion that a different number is a
 // different element, which is what triggers the flip.
 function FlipNumber({ value, className }: { value: string; className: string }) {
+  const showKey = useShowKey(); // drops any half-flipped number when the page is shown again
   return (
     <span className={`relative block h-[1em] text-2xl leading-none font-extrabold tabular-nums sm:text-3xl ${className}`}>
-      <AnimatePresence initial={false} mode="popLayout">
+      <AnimatePresence key={showKey} initial={false} mode="popLayout">
         <motion.span
           key={value}
           className="block"
@@ -50,6 +52,16 @@ export function Countdown({ target, accentClass = "text-fg" }: { target: string;
       [pad(Math.floor((left % 3600) / 60)), "mins"],
       [pad(left % 60), "secs"],
     ];
+  }
+
+  // Once the start time has passed, the countdown gives way to a live badge.
+  if (nowSeconds !== null && Math.floor(new Date(target).getTime() / 1000) <= nowSeconds) {
+    return (
+      <p className="inline-flex items-center gap-2.5 self-start rounded-tile border border-line bg-bg px-4 py-3 text-lg font-extrabold">
+        <span className="size-2.5 rounded-full bg-g-green" aria-hidden />
+        Happening now
+      </p>
+    );
   }
 
   return (

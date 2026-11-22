@@ -22,7 +22,7 @@ _Add screenshots here before submitting: Home, Events and Team, in light and dar
 | Route | What it shows |
 | --- | --- |
 | `/` | Intro, next event with a live countdown, latest recap, upcoming events, team and community links |
-| `/events` | All events with search, filters by event type and vertical, and an upcoming or past switch |
+| `/events` | All events with search, filters by event type and vertical, and a switch between Upcoming and Memories (past events with photos). The filters live in the page address, so the back button restores them and a filtered view can be shared as a link |
 | `/events/[slug]` | One event: date, time, venue or online details, registration link, agenda, speakers, recap |
 | `/team` | Team profiles grouped by role, with a filter by vertical |
 
@@ -78,7 +78,7 @@ Every animation moves or fades an element and nothing else, so the browser can r
 | Every page | Headings and hero content rise in on load. On Home the headline arrives word by word and the accent word takes its colour last | CSS |
 | Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
 | Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
-| Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. Tiles drift apart on scroll (desktop) | Motion |
+| Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. | Motion |
 | Countdown | Numbers flip like departure board cards | Motion |
 | Events | Rows slide into place when you filter; the Upcoming and Memories views crossfade | Motion |
 | Opening an event | The event's tile travels from the list into the page header | View Transitions |
@@ -87,10 +87,10 @@ Every animation moves or fades an element and nothing else, so the browser can r
 | Section headings | A small tile rolls in and the words follow | CSS scroll-driven animations |
 | Top edge | A four-colour bar fills as you scroll the page | CSS scroll-driven animations |
 | Changing page | The old page lifts away and the new one rises in, while the navbar stays still | View Transitions |
-| Team | Cards reshuffle when you filter and tilt toward the pointer (desktop). Portraits flip to show the person's vertical tile | Motion and CSS |
+| Team | Cards reshuffle when you filter. Portraits flip to show the person's vertical tile, on hover or tap | Motion and CSS |
 
 - **Reduced motion.** If the device asks for less motion, movement is switched off and only gentle fades remain.
-- **Phones.** Scroll drift and card tilt are desktop only. Phones keep the load-in, the countdown and the list animations.
+- **Phones.** Phones get the same set, minus hover effects. Portraits flip on tap.
 - **Idle work stops when unseen.** The mosaic stops swapping when it is off screen or the tab is hidden.
 - **Nothing depends on JavaScript to be visible.** Content is in the HTML first, and animation is added on top.
 

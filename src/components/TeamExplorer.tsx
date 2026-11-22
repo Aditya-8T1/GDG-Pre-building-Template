@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { groups, team, type Member } from "@/data/team";
 import { getVertical, toneSoft, toneText, verticals, type VerticalId } from "@/data/verticals";
+import { useShowKey } from "@/lib/useShowKey";
 import { Avatar } from "./Avatar";
 import { SectionHeading } from "./SectionHeading";
 import { Tile } from "./Tile";
-import { Tilt } from "./Tilt";
 
 // Hover border per tone. Written out in full so Tailwind can find the classes.
 const hoverBorder = {
@@ -47,11 +47,22 @@ function ProfileLinks({ member }: { member: Member }) {
 // The small badge sits on a solid backing in the card's own colour ("backing"),
 // so the avatar behind it cannot show through the tile's rounded corners.
 function Portrait({ member, size, backing = "bg-card" }: { member: Member; size: number; backing?: string }) {
+  // Phones have no hover, so a tap on the portrait flips it as well.
+  const [flipped, setFlipped] = useState(false);
   const badge = Math.round(size * 0.4);
   const shape = getVertical(member.vertical).shape;
   return (
-    <span className="relative inline-block shrink-0 self-start perspective-[700px]">
-      <span className="relative block transition-transform duration-700 ease-out transform-3d group-focus-within:rotate-y-180 group-hover:rotate-y-180">
+    // The flip is a visual extra. The vertical is also written in text on every
+    // card, so nothing is lost for keyboard and screen reader users.
+    <span
+      className="relative inline-block shrink-0 self-start perspective-[700px]"
+      onClick={() => setFlipped(!flipped)}
+    >
+      <span
+        className={`relative block transition-transform duration-700 ease-out transform-3d group-focus-within:rotate-y-180 group-hover:rotate-y-180 ${
+          flipped ? "rotate-y-180" : ""
+        }`}
+      >
         <Avatar name={member.name} tone={member.tone} size={size} className="backface-hidden" />
         <span aria-hidden className="absolute inset-0 rotate-y-180 backface-hidden">
           <Tile tone={member.tone} shape={shape} size={size} />
@@ -67,7 +78,7 @@ function Portrait({ member, size, backing = "bg-card" }: { member: Member; size:
 // Core team: a large tinted card with room for the bio.
 function FeatureCard({ member }: { member: Member }) {
   return (
-    <Tilt className={`group card flex h-full flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
+    <div className={`group card flex h-full flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
       <Portrait member={member} size={88} backing={toneSoft[member.tone]} />
       <h3 className="mt-6 text-2xl leading-tight font-extrabold tracking-tight">{member.name}</h3>
       <p className={`font-semibold ${toneText[member.tone]}`}>{member.role}</p>
@@ -79,16 +90,15 @@ function FeatureCard({ member }: { member: Member }) {
       <div className="mt-auto pt-3">
         <ProfileLinks member={member} />
       </div>
-    </Tilt>
+    </div>
   );
 }
 
 // Vertical leads: a standard card.
 function LeadCard({ member }: { member: Member }) {
   return (
-    <Tilt
-      max={5}
-      className={`reveal group card flex h-full flex-col p-5 transition-colors duration-200 ${hoverBorder[member.tone]}`}
+    <div
+      className={`reveal group card flex h-full flex-col p-5 transition-[translate,border-color] duration-300 ease-out hover:-translate-y-1 ${hoverBorder[member.tone]}`}
     >
       <div className="flex items-start justify-between gap-3">
         <Portrait member={member} size={64} />
@@ -104,11 +114,11 @@ function LeadCard({ member }: { member: Member }) {
       <div className="mt-auto pt-3">
         <ProfileLinks member={member} />
       </div>
-    </Tilt>
+    </div>
   );
 }
 
-// Members: a compact row, so a long list stays quick to scan.
+// Members: a compact row, so a long list stays quick to scan. Links sit at the end.
 function MemberRow({ member }: { member: Member }) {
   return (
     <div className={`reveal group card flex h-full min-w-0 items-center gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
@@ -123,6 +133,24 @@ function MemberRow({ member }: { member: Member }) {
           {member.building}
         </p>
       </div>
+      <ul className="flex shrink-0 flex-col items-end text-xs font-semibold">
+        {member.links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-7 items-center underline-offset-4 hover:underline"
+            >
+              {link.label} ↗
+              <span className="sr-only">
+                {" "}
+                profile of {member.name} (opens in a new tab)
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -139,6 +167,7 @@ const layouts = {
 // Each group has its own card style, so the page has a clear order of importance.
 export function TeamExplorer() {
   const [vertical, setVertical] = useState<VerticalId | "all">("all");
+  const showKey = useShowKey(); // rebuilds the animated lists when the page is shown again
   const visible = team.filter((m) => vertical === "all" || m.vertical === vertical);
 
   const button = (active: boolean) =>
@@ -186,7 +215,7 @@ export function TeamExplorer() {
             <p className="mt-1 text-muted">{group.note}</p>
             {/* Filtering: people who no longer match fade out, the rest slide into place. */}
             <ul className={`relative mt-5 ${grid}`}>
-              <AnimatePresence mode="popLayout" initial={false}>
+              <AnimatePresence key={showKey} mode="popLayout" initial={false}>
                 {members.map((m) => (
                   <motion.li
                     key={m.name}

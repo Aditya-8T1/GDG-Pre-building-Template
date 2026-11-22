@@ -333,6 +333,11 @@ export function isPast(event: GdgEvent, now: number): boolean {
   return new Date(event.end).getTime() < now;
 }
 
+/** True while the event is running: it has started and not yet ended. */
+export function isLive(event: GdgEvent, now: number): boolean {
+  return new Date(event.start).getTime() <= now && !isPast(event, now);
+}
+
 // Soonest first.
 export function upcomingEvents(now: number): GdgEvent[] {
   return events

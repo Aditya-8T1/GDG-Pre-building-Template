@@ -1,21 +1,13 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { upcomingEvents, type GdgEvent } from "@/data/events";
 import { getEventType, getVertical, verticals, type Shape, type Tone } from "@/data/verticals";
 import { dayOfMonth, shortMonth } from "@/lib/dates";
-import { DESKTOP_POINTER, useMediaQuery } from "@/lib/useMediaQuery";
 import { useNow } from "@/lib/useNow";
+import { useShowKey } from "@/lib/useShowKey";
 import { EventTile } from "./EventTile";
 import { Tile } from "./Tile";
 
@@ -28,7 +20,6 @@ import { Tile } from "./Tile";
 //   2. Idle:    every few seconds a whole row or column slides one step, like one
 //               face of a Rubik's cube. The tile pushed off one end returns at the other.
 //               Now and then a single tile turns in 90 degree clicks instead.
-//   3. Scroll:  on desktop, the tiles drift apart as you scroll past the hero.
 
 const COLUMNS = 4;
 const ROWS = 3;
@@ -136,6 +127,7 @@ export function HeroMosaic() {
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const reduced = useReducedMotion();
+  const showKey = useShowKey(); // rebuilds the tiles when the page is shown again
   const busy = useRef(false); // true while the pointer or keyboard focus is on the mosaic
 
   const play = (move: Move) =>
@@ -198,12 +190,6 @@ export function HeroMosaic() {
     };
   }, [phase, inView, reduced]);
 
-  // Scroll drift: 0 at the top of the page, 1 after 600px of scrolling.
-  const desktop = useMediaQuery(DESKTOP_POINTER);
-  const { scrollY } = useScroll();
-  const progress = useTransform(scrollY, [0, 600], [0, 1], { clamp: true });
-  const drift = desktop && !reduced;
-
   // Slides are quicker while solving, slow and soft once idle.
   const spring =
     phase === "idle"
@@ -222,7 +208,7 @@ export function HeroMosaic() {
     >
       {/* AnimatePresence lets a tile that leaves the grid fade out before it is removed.
           "custom" passes the slide direction to the leaving and arriving tile. */}
-      <AnimatePresence mode="popLayout" initial={false} custom={grid.direction}>
+      <AnimatePresence key={showKey} mode="popLayout" initial={false} custom={grid.direction}>
         {grid.order.map((cellIndex, slot) => {
           const cell = cells[cellIndex];
           const column = slot % COLUMNS;
@@ -240,27 +226,25 @@ export function HeroMosaic() {
               transition={{ duration: 0.45, layout: spring }}
               className="group relative hover:z-10 focus-within:z-10"
             >
-              <DriftLayer slot={slot} progress={progress} enabled={drift}>
-                <motion.div
-                  animate={{ rotate: grid.turns[cellIndex] * 90 }}
-                  transition={{ type: "spring", stiffness: 170, damping: 15 }}
+              <motion.div
+                animate={{ rotate: grid.turns[cellIndex] * 90 }}
+                transition={{ type: "spring", stiffness: 170, damping: 15 }}
+              >
+                <Link
+                  href={cell.href}
+                  aria-label={`${cell.title}. ${cell.detail}`}
+                  style={{ "--i": slot } as React.CSSProperties}
+                  className={`block rounded-tile transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 ${
+                    phase === "intro" ? "enter-pop" : ""
+                  }`}
                 >
-                  <Link
-                    href={cell.href}
-                    aria-label={`${cell.title}. ${cell.detail}`}
-                    style={{ "--i": slot } as React.CSSProperties}
-                    className={`block rounded-tile transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 ${
-                      phase === "intro" ? "enter-pop" : ""
-                    }`}
-                  >
-                    {cell.event ? (
-                      <EventTile event={cell.event} size={58} className="h-auto w-full" />
-                    ) : (
-                      <Tile tone={cell.tone} shape={cell.shape} size={58} className="h-auto w-full" />
-                    )}
-                  </Link>
-                </motion.div>
-              </DriftLayer>
+                  {cell.event ? (
+                    <EventTile event={cell.event} size={58} className="h-auto w-full" />
+                  ) : (
+                    <Tile tone={cell.tone} shape={cell.shape} size={58} className="h-auto w-full" />
+                  )}
+                </Link>
+              </motion.div>
               {/* Label shown on hover and keyboard focus */}
               <span
                 aria-hidden
@@ -284,31 +268,3 @@ const wrapVariants = {
   rest: { opacity: 1, x: "0%", y: "0%", scale: 1 },
   leave: (d: Grid["direction"]) => ({ opacity: 0, x: `${d.x * 70}%`, y: `${d.y * 70}%`, scale: 0.8 }),
 };
-
-// Moves one tile outward from the centre of the grid as the page scrolls.
-// useTransform maps the scroll progress straight to a transform, so nothing
-// re-renders while scrolling.
-function DriftLayer({
-  slot,
-  progress,
-  enabled,
-  children,
-}: {
-  slot: number;
-  progress: MotionValue<number>;
-  enabled: boolean;
-  children: React.ReactNode;
-}) {
-  const column = slot % COLUMNS;
-  const row = Math.floor(slot / COLUMNS);
-  const dx = (column - 1.5) * 22; // tiles left of centre go left, right of centre go right
-  const dy = (row - 1) * 22 - 14;
-  const lean = ((slot * 7) % 5) - 2; // a small fixed rotation per slot, -2 to 2
-
-  const x = useTransform(progress, [0, 1], [0, dx]);
-  const y = useTransform(progress, [0, 1], [0, dy]);
-  const rotate = useTransform(progress, [0, 1], [0, lean * 4]);
-
-  if (!enabled) return <div>{children}</div>;
-  return <motion.div style={{ x, y, rotate }}>{children}</motion.div>;
-}

@@ -2,6 +2,7 @@
 
 export const site = {
   name: "GDG on Campus RVCE",
+  url: "https://gdg-rvce.vercel.app",
   shortName: "GDG RVCE",
   college: "RV College of Engineering, Bengaluru",
   description:

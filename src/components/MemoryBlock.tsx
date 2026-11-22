@@ -28,7 +28,7 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
             {longDate(event.start)} · {event.venue}
           </p>
           {event.recap ? <p className="mt-3 font-semibold">{event.recap.headline}</p> : null}
-          <p className="mt-1 line-clamp-2 text-sm text-muted">{event.recap?.body ?? event.summary}</p>
+          <p className="mt-1 text-sm text-muted">{event.recap?.body ?? event.summary}</p>
           <Link
             href={`/events/${event.slug}`}
             className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"

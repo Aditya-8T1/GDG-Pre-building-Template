@@ -118,39 +118,42 @@ function LeadCard({ member }: { member: Member }) {
   );
 }
 
-// Members: a compact row, so a long list stays quick to scan. Links sit at the end.
+// Members: a compact card, so a long list stays quick to scan.
+// Text wraps onto a second line when it needs to. Nothing is cut off.
 function MemberRow({ member }: { member: Member }) {
+  const vertical = getVertical(member.vertical);
   return (
-    <div className={`reveal group card flex h-full min-w-0 items-center gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
+    <div className={`reveal group card flex h-full min-w-0 items-start gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
       <Portrait member={member} size={48} />
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-extrabold tracking-tight">{member.name}</h3>
-        <p className="truncate text-sm text-muted">
-          {member.role} · {getVertical(member.vertical).name}
+        <h3 className="leading-snug font-extrabold tracking-tight">{member.name}</h3>
+        <p className="text-sm text-muted">
+          {member.role} · <span aria-hidden>{vertical.short}</span>
+          <span className="sr-only">{vertical.name}</span>
         </p>
-        <p className="truncate text-sm">
+        <p className="mt-1 text-sm">
           <span className="text-muted">Building </span>
           {member.building}
         </p>
+        <ul className="mt-1 flex gap-4 text-xs font-semibold">
+          {member.links.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-8 items-center underline-offset-4 hover:underline"
+              >
+                {link.label} ↗
+                <span className="sr-only">
+                  {" "}
+                  profile of {member.name} (opens in a new tab)
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="flex shrink-0 flex-col items-end text-xs font-semibold">
-        {member.links.map((link) => (
-          <li key={link.label}>
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-7 items-center underline-offset-4 hover:underline"
-            >
-              {link.label} ↗
-              <span className="sr-only">
-                {" "}
-                profile of {member.name} (opens in a new tab)
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

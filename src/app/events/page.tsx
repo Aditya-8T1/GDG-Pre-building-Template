@@ -19,7 +19,8 @@ export default function EventsPage() {
 
       <div className="mt-6">
         {/* Suspense is required because the explorer reads the URL's query string. */}
-        <Suspense fallback={<p className="text-muted">Loading events…</p>}>
+        {/* The fallback is as tall as the screen, so nothing below jumps when the list arrives. */}
+        <Suspense fallback={<p className="min-h-screen text-muted">Loading events…</p>}>
           <EventsExplorer />
         </Suspense>
       </div>

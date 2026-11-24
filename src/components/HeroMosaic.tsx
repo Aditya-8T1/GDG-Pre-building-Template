@@ -190,17 +190,20 @@ export function HeroMosaic() {
     };
   }, [phase, inView, reduced]);
 
-  // Slides are quicker while solving, slow and soft once idle.
-  const spring =
-    phase === "idle"
-      ? { type: "spring" as const, stiffness: 110, damping: 19 }
-      : { type: "spring" as const, stiffness: 210, damping: 24 };
+  // How a tile gets from one slot to another. Every tile stays in its own
+  // place in the page and is only shifted by whole steps with the CSS
+  // "translate" property (--dx columns across, --dy rows down). The browser can
+  // animate that on its own, without measuring the page or running any script
+  // per frame, which keeps the puzzle light even on slow phones.
+  // Slides are quicker while solving, slow and soft once idle. The curve
+  // overshoots a touch, so a tile settles into its slot.
+  const slideTransition = `translate ${phase === "idle" ? 950 : 500}ms cubic-bezier(0.3, 1.22, 0.4, 1)`;
 
   return (
     <ul
       ref={ref}
       aria-label="Upcoming events and verticals"
-      className="relative grid grid-cols-4 gap-2 sm:gap-2.5"
+      className="relative grid grid-cols-4 gap-(--gap) [--gap:0.5rem] sm:[--gap:0.625rem]"
       onPointerEnter={() => (busy.current = true)}
       onPointerLeave={() => (busy.current = false)}
       onFocus={() => (busy.current = true)}
@@ -209,21 +212,26 @@ export function HeroMosaic() {
       {/* AnimatePresence lets a tile that leaves the grid fade out before it is removed.
           "custom" passes the slide direction to the leaving and arriving tile. */}
       <AnimatePresence key={showKey} mode="popLayout" initial={false} custom={grid.direction}>
-        {grid.order.map((cellIndex, slot) => {
-          const cell = cells[cellIndex];
+        {cells.map((cell, cellIndex) => {
+          const slot = grid.order.indexOf(cellIndex); // where this tile is right now
           const column = slot % COLUMNS;
+          const dx = column - (cellIndex % COLUMNS);
+          const dy = Math.floor(slot / COLUMNS) - Math.floor(cellIndex / COLUMNS);
           // Keep the label inside the mosaic on the outer columns.
           const align = column === 0 ? "left-0" : column === 3 ? "right-0" : "left-1/2 -translate-x-1/2";
           return (
             <motion.li
               key={`${cell.key}-${grid.generation[cellIndex]}`}
-              layout // animates the tile from its old slot to its new one
               custom={grid.direction}
               variants={wrapVariants}
               initial="arrive"
               animate="rest"
               exit="leave"
-              transition={{ duration: 0.45, layout: spring }}
+              transition={{ duration: 0.45 }}
+              style={{
+                translate: `calc(${dx} * (100% + var(--gap))) calc(${dy} * (100% + var(--gap)))`,
+                transition: slideTransition,
+              }}
               className="group relative hover:z-10 focus-within:z-10"
             >
               <motion.div

@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-// Google Sans Flex, the open-source typeface Google uses across its own products.
-// "rond" is the variant that includes the roundness axis used on headings.
-import "@fontsource-variable/google-sans-flex/rond.css";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";

@@ -12,7 +12,9 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
   const photos = event.recap?.gallery.slice(0, 4) ?? [];
 
   return (
-    <article className="reveal card grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+    // No scroll fade here: the list already animates each card in, and a card
+    // half-faded at the bottom of the screen would fail contrast checks.
+    <article className="card grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.35fr] lg:items-center">
         <div>
           <p className={`flex items-center gap-2.5 text-sm font-semibold ${toneText[type.tone]}`}>
             <EventTile event={event} size={32} />

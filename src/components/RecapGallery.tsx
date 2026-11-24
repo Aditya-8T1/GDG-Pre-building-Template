@@ -22,7 +22,9 @@ export function PhotoSlot({ photo, tone, shape, large = false, wide = false, sho
     <figure>
       {photo.src ? (
         <div className={`relative overflow-hidden rounded-tile bg-tile ${ratio}`}>
-          <Image src={photo.src} alt={photo.caption} fill sizes={sizes} className="object-cover" />
+          {/* When the caption is shown it already describes the photo, so the
+              image itself gets an empty alt and screen readers say it once. */}
+          <Image src={photo.src} alt={showCaption ? "" : photo.caption} fill sizes={sizes} className="object-cover" />
         </div>
       ) : (
         <EventPoster

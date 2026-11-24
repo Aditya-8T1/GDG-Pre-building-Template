@@ -9,7 +9,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { RecapGallery } from "@/components/RecapGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Tile } from "@/components/Tile";
-import { TilePattern } from "@/components/TilePattern";
+import { EventPoster, seedFrom } from "@/components/EventPoster";
 import { events, getEvent } from "@/data/events";
 import { getEventType, getVertical, toneSoft, toneText } from "@/data/verticals";
 import { longDate, timeRange } from "@/lib/dates";
@@ -53,16 +53,20 @@ export default async function EventPage({ params }: Props) {
                 <EventTile event={event} size={48} />
                 {type.name} · {vertical.name}
               </p>
-              <h1 className="enter h-display mt-4">{event.title}</h1>
+              <h1 className="enter h-display mt-4 lg:text-7xl">{event.title}</h1>
               <p className="enter mt-4 max-w-xl text-lg" style={{ "--i": 1 } as React.CSSProperties}>
                 {event.summary}
               </p>
             </div>
 
             <div className="enter flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ "--i": 2 } as React.CSSProperties}>
-              <div className="card hidden p-4 lg:block">
-                <TilePattern tone={type.tone} shape={vertical.shape} cells={12} />
-              </div>
+              {/* Cover artwork, generated from the event's colour and shape */}
+              <EventPoster
+                tone={type.tone}
+                shape={vertical.shape}
+                seed={seedFrom(event.slug)}
+                className="hidden aspect-[16/9] w-full rounded-card lg:block"
+              />
               <EventAction event={event} />
             </div>
 
@@ -126,7 +130,7 @@ export default async function EventPage({ params }: Props) {
               <SectionHeading id="gallery-heading" tone={type.tone} shape={vertical.shape}>
                 Gallery
               </SectionHeading>
-              <p className="mt-1 text-sm text-muted">Photo slots. Real pictures from the event go here.</p>
+              <p className="mt-2 text-sm text-muted">Sample artwork for now. Photos from the night replace these.</p>
               <div className="mt-4">
                 <RecapGallery captions={event.recap.gallery} tone={type.tone} shape={vertical.shape} />
               </div>
@@ -159,9 +163,9 @@ export default async function EventPage({ params }: Props) {
           </section>
         </div>
 
-        <aside className="space-y-10">
+        <aside className="space-y-10 self-start lg:sticky lg:top-24">
           <section aria-labelledby="speakers-heading">
-            <h2 id="speakers-heading" className="text-xl font-extrabold tracking-tight">
+            <h2 id="speakers-heading" className="h-card text-xl">
               {event.speakers.length === 1 ? "Led by" : "Speakers"}
             </h2>
             <ul className="mt-4 space-y-3">
@@ -179,7 +183,7 @@ export default async function EventPage({ params }: Props) {
 
           {event.bring ? (
             <section aria-labelledby="bring-heading">
-              <h2 id="bring-heading" className="text-xl font-extrabold tracking-tight">
+              <h2 id="bring-heading" className="h-card text-xl">
                 What to bring
               </h2>
               <ul className="mt-4 space-y-2">

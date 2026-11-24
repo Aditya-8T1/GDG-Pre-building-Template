@@ -1,30 +1,28 @@
 import type { Shape, Tone } from "@/data/verticals";
-import { toneSoft } from "@/data/verticals";
-import { Tile } from "./Tile";
+import { EventPoster, seedFrom } from "./EventPoster";
 
 type SlotProps = {
   caption: string;
   tone: Exclude<Tone, "neutral">;
   shape: Shape;
-  coloured?: boolean; // coloured tile or grey tile in the middle
   large?: boolean;
   showCaption?: boolean;
 };
 
-// One photo slot. There are no real photos yet, so it is a tinted block with a
-// tile and a caption. To add a photo later, replace the inner block with an <Image>.
-export function PhotoSlot({ caption, tone, shape, coloured = true, large = false, showCaption = true }: SlotProps) {
+// One picture in a gallery. There are no real photos yet, so each slot shows a
+// generated poster in the event's colour and shape. The caption decides which
+// layout it gets, so neighbouring slots differ.
+// To add a photo later, replace <EventPoster> with an <Image>.
+export function PhotoSlot({ caption, tone, shape, large = false, showCaption = true }: SlotProps) {
   return (
     <figure>
-      <div
-        role="img"
-        aria-label={`Photo slot: ${caption}`}
-        className={`flex items-center justify-center rounded-tile ${toneSoft[tone]} ${
-          large ? "aspect-[4/3]" : "aspect-square"
-        }`}
-      >
-        <Tile tone={coloured ? tone : "neutral"} shape={shape} size={large ? 72 : 36} />
-      </div>
+      <EventPoster
+        tone={tone}
+        shape={shape}
+        seed={seedFrom(caption)}
+        label={`Artwork standing in for a photo: ${caption}`}
+        className={`w-full rounded-tile ${large ? "aspect-[4/3]" : "aspect-square"}`}
+      />
       {showCaption ? <figcaption className="mt-1.5 text-sm leading-snug text-muted">{caption}</figcaption> : null}
     </figure>
   );
@@ -43,7 +41,7 @@ export function RecapGallery({ captions, tone, shape }: Props) {
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {captions.map((caption, i) => (
         <li key={caption} className={i === 0 ? "col-span-2 row-span-2" : ""}>
-          <PhotoSlot caption={caption} tone={tone} shape={shape} coloured={i % 2 === 0} large={i === 0} />
+          <PhotoSlot caption={caption} tone={tone} shape={shape} large={i === 0} />
         </li>
       ))}
     </ul>

@@ -6,7 +6,8 @@
 /* ---------- Design tokens ----------
    Every colour on the site comes from these variables.
    Light values live on :root, dark values override them below. */
-:root {
+:root,
+[data-theme="light"] {
   /* The four Google colours. These never change between themes. */
   --g-blue: #4285f4;
   --g-red: #ea4335;
@@ -93,7 +94,7 @@
   --color-cta: var(--cta);
   --color-cta-fg: var(--cta-fg);
   --color-danger: var(--danger);
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Google Sans Flex Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-tile: 12px;
   --radius-card: 16px;
 }
@@ -157,15 +158,26 @@ body {
     @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs whitespace-nowrap text-muted;
   }
 
+  /* Text links are underlined, so they read as links without needing an arrow. */
   .text-link {
-    @apply font-semibold text-blue-t underline-offset-4 hover:underline;
+    @apply font-semibold text-blue-t underline decoration-2 underline-offset-4 hover:decoration-transparent;
+  }
+  .quiet-link {
+    @apply font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-current;
   }
 
+  /* Headings use the font's roundness axis, so the letter ends are rounded like the tiles. */
   .h-display {
-    @apply text-[2.6rem] leading-[1.03] font-extrabold tracking-[-0.035em] sm:text-6xl;
+    @apply text-[2.6rem] leading-[1.03] font-extrabold tracking-[-0.03em] sm:text-6xl;
+    font-variation-settings: "ROND" 100;
   }
   .h-section {
     @apply text-2xl font-extrabold tracking-tight sm:text-3xl;
+    font-variation-settings: "ROND" 100;
+  }
+  .h-card {
+    @apply font-extrabold tracking-tight;
+    font-variation-settings: "ROND" 100;
   }
 }
 
@@ -228,6 +240,14 @@ body {
 .word {
   display: inline-block;
 }
+/* A small tile set into a headline in place of a full stop. */
+.type-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.05em;
+  border-radius: 0.05em;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   /* Load-in: elements rise into place one after another.
@@ -239,6 +259,10 @@ body {
   .enter-pop {
     animation: pop 0.75s cubic-bezier(0.2, 1.4, 0.3, 1) backwards;
     animation-delay: calc(200ms + var(--i, 0) * 70ms);
+  }
+  .type-dot {
+    animation: pop 0.7s cubic-bezier(0.2, 1.6, 0.3, 1) backwards;
+    animation-delay: calc(900ms + var(--i, 0) * 120ms);
   }
   /* Headline words come up from behind their masks. */
   .word {
@@ -319,12 +343,6 @@ body {
   }
 }
 
-@keyframes ink {
-  from {
-    color: var(--fg);
-  }
-}
-
 @keyframes tile-in {
   from {
     opacity: 0;
@@ -364,16 +382,6 @@ body {
     }
   }
 
-  /* The accent word in the headline rises in dark like the rest, then takes its colour last. */
-  .word-accent {
-    animation:
-      word-rise 0.95s cubic-bezier(0.16, 0.8, 0.2, 1) backwards,
-      ink 0.9s ease-out backwards;
-    animation-delay:
-      calc(120ms + var(--i, 0) * 120ms),
-      1.75s;
-  }
-
   /* Section headings: a small tile rolls in first and the words follow it. */
   @supports (animation-timeline: view()) {
     .heading-tile {
@@ -410,4 +418,24 @@ body {
 /* Let clicks through while a transition is playing. */
 ::view-transition {
   pointer-events: none;
+}
+
+/* Theme switch: the new theme spreads out in a circle from the toggle button.
+   The class is only on <html> while that one transition is playing. */
+.theme-switch header {
+  view-transition-name: none !important;
+}
+.theme-switch::view-transition-old(root) {
+  animation: none;
+}
+.theme-switch::view-transition-new(root) {
+  animation: theme-reveal 650ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-reach) at var(--theme-x) var(--theme-y));
+  }
 }

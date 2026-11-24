@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { GdgEvent } from "@/data/events";
 import { getEventType, getVertical, toneText } from "@/data/verticals";
 import { longDate } from "@/lib/dates";
@@ -19,7 +18,7 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
             <EventTile event={event} size={32} />
             {type.name} · {vertical.name}
           </p>
-          <h2 className="mt-3 text-2xl leading-tight font-extrabold tracking-tight">
+          <h2 className="h-card mt-3 text-2xl leading-tight sm:text-3xl">
             <Link href={`/events/${event.slug}`} className="underline-offset-4 hover:underline">
               {event.title}
             </Link>
@@ -31,9 +30,9 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
           <p className="mt-1 text-sm text-muted">{event.recap?.body ?? event.summary}</p>
           <Link
             href={`/events/${event.slug}`}
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+            className="text-link mt-2 inline-flex min-h-11 items-center text-sm"
           >
-            Relive it <ArrowRight className="size-4" aria-hidden />
+            Relive it
             <span className="sr-only">: {event.title}</span>
           </Link>
         </div>
@@ -43,9 +42,9 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
             className="grid grid-cols-4 gap-2 sm:gap-2.5 max-sm:[&_figcaption]:hidden"
             aria-label={`Photos from ${event.title}`}
           >
-            {photos.map((caption, i) => (
+            {photos.map((caption) => (
               <li key={caption}>
-                <PhotoSlot caption={caption} tone={type.tone} shape={vertical.shape} coloured={i % 2 === 0} />
+                <PhotoSlot caption={caption} tone={type.tone} shape={vertical.shape} />
               </li>
             ))}
           </ul>

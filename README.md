@@ -11,20 +11,38 @@ An entry for **Interface Unlocked**, the GDG RVCE UI design challenge. It covers
 - **Colour is the event type.** Blue for workshops, red for hackathons, yellow for talks, green for community meetups.
 - **Shape is the vertical.** Each of the eight verticals has its own shape, such as a circle for AI / ML and a dome for Cloud.
 
-So every event has its own tile. Firebase 101 is a blue dome: a Cloud workshop. The same tiles work as filters on the Events page, as avatars on the Team page, and as the hero mosaic on Home, where each coloured tile is a real upcoming event you can open.
+So every event has its own tile. Firebase 101 is a blue dome: a Cloud workshop. The same tiles work as filters on the Events page, as badges on the Team page, as cover artwork for each event, and as the hero mosaic on Home, where each coloured tile is a real upcoming event you can open.
+
+- **Design note (one page):** [docs/design-note.md](docs/design-note.md)
+- **Design system, built from the live components:** https://gdg-rvce.vercel.app/design-system
 
 ## Screenshots
 
-_Add screenshots here before submitting: Home, Events and Team, in light and dark, on desktop and phone._
+| Home, light | Home, dark |
+| --- | --- |
+| ![Home page in the light theme](docs/screenshots/home-light.png) | ![Home page in the dark theme](docs/screenshots/home-dark.png) |
+
+| Events | Memories (past events), dark |
+| --- | --- |
+| ![Events list with search and filters](docs/screenshots/events.png) | ![Past events with their galleries](docs/screenshots/memories.png) |
+
+| Event detail | Team |
+| --- | --- |
+| ![Detail page for one event](docs/screenshots/event.png) | ![Team page](docs/screenshots/team.png) |
+
+| Design system | Phone |
+| --- | --- |
+| ![Design system page](docs/screenshots/design-system.png) | <img src="docs/screenshots/phone.png" alt="Home page on a phone" width="260"> |
 
 ## Pages
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Intro, next event with a live countdown, latest recap, upcoming events, team and community links |
+| `/` | Intro, next event with a live countdown, latest recap, the eight verticals, the four event types, team and community links |
 | `/events` | All events with search, filters by event type and vertical, and a switch between Upcoming and Memories (past events with photos). The filters live in the page address, so the back button restores them and a filtered view can be shared as a link |
 | `/events/[slug]` | One event: date, time, venue or online details, registration link, agenda, speakers, recap |
 | `/team` | Team profiles grouped by role, with a filter by vertical |
+| `/design-system` | Not in the navigation. The colours, type, tiles and components on one page, for reviewers |
 
 ## Built with
 
@@ -67,7 +85,7 @@ The design tokens (colours for both themes, fonts, corner sizes) are in `src/app
 - **Accessible.** Keyboard focus rings, a skip link, labelled controls, readable contrast in both themes, and colour is never the only cue: every coloured tile sits next to its name.
 - **No tracking.** No analytics, counters, attendee lists, comments or chat.
 - **Sample content only.** Every name, event and link is made up.
-- **GDG brand.** Built around the four Google colours. The logo slot in the navbar is a plain placeholder until the official asset is shared.
+- **GDG brand.** Built around the four Google colours and set in Google Sans Flex. The logo slot in the navbar is a plain placeholder until the official asset is shared, and the footer says plainly that this is not an official Google website.
 
 ## Motion
 
@@ -75,7 +93,9 @@ Every animation moves or fades an element and nothing else, so the browser can r
 
 | Where | What happens | Built with |
 | --- | --- | --- |
-| Every page | Headings and hero content rise in on load. On Home the headline arrives word by word and the accent word takes its colour last | CSS |
+| Every page | Headings and hero content rise in on load. On Home the headline arrives word by word and its two full stops, which are small tiles, pop in last | CSS |
+| Home, verticals | The signature moment. Eight tiles start scattered and turned, then travel into line as you scroll. Scroll back and they drift apart again | Motion, tied to scroll position |
+| Theme toggle | The new theme spreads out in a circle from the button | View Transitions |
 | Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
 | Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
 | Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. | Motion |
@@ -92,13 +112,13 @@ Every animation moves or fades an element and nothing else, so the browser can r
 - **Reduced motion.** If the device asks for less motion, movement is switched off and only gentle fades remain.
 - **Phones.** Phones get the same set, minus hover effects. Portraits flip on tap.
 - **Idle work stops when unseen.** The mosaic stops swapping when it is off screen or the tab is hidden.
-- **Nothing depends on JavaScript to be visible.** Content is in the HTML first, and animation is added on top.
+- **Nothing depends on JavaScript to be visible.** Content is in the HTML first, in its final place, and animation is added on top.
 
 ## Credits
 
-- Font: [Figtree](https://fonts.google.com/specimen/Figtree) by Erik Kennedy, SIL Open Font License, loaded through [Fontsource](https://fontsource.org)
+- Font: [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) by Google, SIL Open Font License, loaded through [Fontsource](https://fontsource.org)
 - Icons: [Lucide](https://lucide.dev), ISC License
 - Animation: [Motion](https://motion.dev), MIT License
-- All tile shapes and patterns are original and drawn in code. The site uses no photos or third-party artwork.
+- All tile shapes and event artwork are original and drawn in code. The site uses no photos or third-party artwork.
 
 This is a student project for a community design challenge. It is not an official Google website.

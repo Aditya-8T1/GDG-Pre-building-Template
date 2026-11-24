@@ -14,7 +14,7 @@ const fill: Record<Tone, string> = {
 };
 
 // Each shape is drawn inside a 58 x 58 box using the current text colour.
-function ShapeMark({ shape }: { shape: Shape }) {
+export function ShapeMark({ shape }: { shape: Shape }) {
   switch (shape) {
     case "square":
       return <rect x="17" y="17" width="24" height="24" rx="4" fill="currentColor" />;

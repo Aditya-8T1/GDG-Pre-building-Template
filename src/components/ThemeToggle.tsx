@@ -5,15 +5,35 @@ import { Moon, Sun } from "lucide-react";
 // Flips <html data-theme="..."> and remembers the choice in localStorage.
 // The icons are swapped with CSS, so this button needs no React state.
 export function ThemeToggle() {
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Private browsing can block storage. The toggle still works for this visit.
+
+    function apply() {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Private browsing can block storage. The toggle still works for this visit.
+      }
     }
+
+    // Where the browser supports it, the new theme spreads out in a circle from
+    // the button. Otherwise (or with reduced motion) the theme simply switches.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || typeof document.startViewTransition !== "function") {
+      apply();
+      return;
+    }
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-reach", `${reach}px`);
+    root.classList.add("theme-switch");
+    document.startViewTransition(apply).finished.finally(() => root.classList.remove("theme-switch"));
   }
 
   return (

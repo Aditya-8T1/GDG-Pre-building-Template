@@ -36,7 +36,7 @@ export function EventKinds() {
                 }`}
               />
 
-              <span className={`mt-16 text-2xl font-extrabold tracking-tight ${toneText[type.tone]}`}>
+              <span className={`mt-16 text-2xl h-card ${toneText[type.tone]}`}>
                 {type.plural}
               </span>
               <span className="mt-1 text-sm">{type.blurb}</span>

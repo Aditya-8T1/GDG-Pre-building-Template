@@ -80,7 +80,7 @@ function FeatureCard({ member }: { member: Member }) {
   return (
     <div className={`group card flex h-full flex-col p-6 sm:p-7 ${toneSoft[member.tone]}`}>
       <Portrait member={member} size={88} backing={toneSoft[member.tone]} />
-      <h3 className="mt-6 text-2xl leading-tight font-extrabold tracking-tight">{member.name}</h3>
+      <h3 className="mt-6 text-2xl leading-tight h-card">{member.name}</h3>
       <p className={`font-semibold ${toneText[member.tone]}`}>{member.role}</p>
       <p className="mt-3">{member.bio}</p>
       <p className="mt-3 text-sm">
@@ -104,7 +104,7 @@ function LeadCard({ member }: { member: Member }) {
         <Portrait member={member} size={64} />
         <span className="tag">{getVertical(member.vertical).name}</span>
       </div>
-      <h3 className="mt-4 text-lg leading-tight font-extrabold tracking-tight">{member.name}</h3>
+      <h3 className="mt-4 text-lg leading-tight h-card">{member.name}</h3>
       <p className={`text-sm font-semibold ${toneText[member.tone]}`}>{member.role}</p>
       <p className="mt-2 text-sm text-muted">{member.bio}</p>
       <p className="mt-3 rounded-lg bg-tile px-3 py-2 text-sm">
@@ -126,7 +126,7 @@ function MemberRow({ member }: { member: Member }) {
     <div className={`reveal group card flex h-full min-w-0 items-start gap-4 p-4 transition-colors ${hoverBorder[member.tone]}`}>
       <Portrait member={member} size={48} />
       <div className="min-w-0 flex-1">
-        <h3 className="leading-snug font-extrabold tracking-tight">{member.name}</h3>
+        <h3 className="leading-snug h-card">{member.name}</h3>
         <p className="text-sm text-muted">
           {member.role} · <span aria-hidden>{vertical.short}</span>
           <span className="sr-only">{vertical.name}</span>

@@ -23,7 +23,7 @@ export function EventAction({ event }: { event: GdgEvent }) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div data-print="hide" className="flex flex-col gap-5">
       <Countdown target={event.start} accentClass={toneText[tone]} />
       <div>
         <a href={event.registerUrl} target="_blank" rel="noreferrer" className="btn btn-primary w-full sm:w-auto">

@@ -44,6 +44,7 @@ export function Navbar() {
 
   return (
     <header
+      data-print="hide"
       style={{ viewTransitionName: "site-header" }}
       className={`sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur transition-transform duration-500 ease-out focus-within:translate-y-0 ${
         hidden && !open ? "-translate-y-full" : "translate-y-0"

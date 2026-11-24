@@ -260,6 +260,10 @@ body {
     animation: pop 0.75s cubic-bezier(0.2, 1.4, 0.3, 1) backwards;
     animation-delay: calc(200ms + var(--i, 0) * 70ms);
   }
+  /* The empty slot on the 404 page blinks slowly, like a cursor waiting for its piece. */
+  .missing-piece {
+    animation: blink 2.4s ease-in-out infinite;
+  }
   .type-dot {
     animation: pop 0.7s cubic-bezier(0.2, 1.6, 0.3, 1) backwards;
     animation-delay: calc(900ms + var(--i, 0) * 120ms);
@@ -437,5 +441,59 @@ body {
   }
   to {
     clip-path: circle(var(--theme-reach) at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Print: an event page becomes a poster ----------
+   Used by the "Save as poster" button. The navigation, buttons and other
+   screen-only parts are hidden, colours are printed as designed, and the light
+   theme is used even if the visitor is browsing in dark. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --tile: #f1f3f4;
+    --shape: #9aa0a6;
+    --line: #dadce0;
+    --fg: #1f1f1f;
+    --muted: #5f6368;
+    --blue-t: #1967d2;
+    --red-t: #c5221f;
+    --yellow-t: #8a5a00;
+    --green-t: #137333;
+    --blue-soft: #e8f0fe;
+    --red-soft: #fce8e6;
+    --yellow-soft: #fef7e0;
+    --green-soft: #e6f4ea;
+    color-scheme: light;
+  }
+  * {
+    animation: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  [data-print="hide"],
+  .no-print,
+  .scroll-progress,
+  .btn {
+    display: none !important;
+  }
+  aside {
+    position: static !important;
+  }
+  section,
+  li,
+  figure {
+    break-inside: avoid;
   }
 }

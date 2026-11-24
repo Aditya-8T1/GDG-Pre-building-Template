@@ -10,7 +10,9 @@ import { RecapGallery } from "@/components/RecapGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Tile } from "@/components/Tile";
 import { EventPoster, seedFrom } from "@/components/EventPoster";
+import { EventShare } from "@/components/EventShare";
 import { events, getEvent } from "@/data/events";
+import { site } from "@/data/site";
 import { getEventType, getVertical, toneSoft, toneText } from "@/data/verticals";
 import { longDate, timeRange } from "@/lib/dates";
 
@@ -42,7 +44,7 @@ export default async function EventPage({ params }: Props) {
       {/* ---------- Header on a tinted band in the event's colour ---------- */}
       <header className={toneSoft[type.tone]}>
         <div className="container-page py-8 sm:py-12">
-          <Link href="/events" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+          <Link href="/events" data-print="hide" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
             <ArrowLeft className="size-4" aria-hidden /> All events
           </Link>
 
@@ -65,9 +67,10 @@ export default async function EventPage({ params }: Props) {
                 tone={type.tone}
                 shape={vertical.shape}
                 seed={seedFrom(event.slug)}
-                className="hidden aspect-[16/9] w-full rounded-card lg:block"
+                className="hidden aspect-[16/9] w-full rounded-card lg:block print:block"
               />
               <EventAction event={event} />
+              <EventShare title={event.title} />
             </div>
 
             {/* Date, time and place */}
@@ -199,7 +202,7 @@ export default async function EventPage({ params }: Props) {
         </aside>
       </div>
 
-      <section aria-labelledby="more-heading" className="reveal container-page">
+      <section aria-labelledby="more-heading" data-print="hide" className="reveal container-page">
         <SectionHeading id="more-heading" tone={type.tone} shape={vertical.shape}>
                 More events
               </SectionHeading>
@@ -207,6 +210,10 @@ export default async function EventPage({ params }: Props) {
           <RelatedEvents event={event} />
         </div>
       </section>
+      {/* Only on the printed poster: where to find the event online */}
+      <p className="container-page hidden pb-6 text-sm print:block">
+        GDG on Campus RVCE · {site.url.replace("https://", "")}/events/{event.slug}
+      </p>
     </article>
     </PageTransition>
   );

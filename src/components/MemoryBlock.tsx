@@ -42,9 +42,14 @@ export function MemoryBlock({ event }: { event: GdgEvent }) {
             className="grid grid-cols-4 gap-2 sm:gap-2.5 max-sm:[&_figcaption]:hidden"
             aria-label={`Photos from ${event.title}`}
           >
-            {photos.map((caption) => (
-              <li key={caption}>
-                <PhotoSlot caption={caption} tone={type.tone} shape={vertical.shape} />
+            {photos.map((photo) => (
+              <li key={photo.caption}>
+                <PhotoSlot
+                  photo={photo}
+                  tone={type.tone}
+                  shape={vertical.shape}
+                  sizes="(min-width: 1024px) 180px, 25vw"
+                />
               </li>
             ))}
           </ul>

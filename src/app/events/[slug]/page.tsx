@@ -6,7 +6,8 @@ import { Avatar } from "@/components/Avatar";
 import { EventTile } from "@/components/EventTile";
 import { EventAction, RelatedEvents } from "@/components/EventDetailClient";
 import { PageTransition } from "@/components/PageTransition";
-import { RecapGallery } from "@/components/RecapGallery";
+import Image from "next/image";
+import { coverPhoto, RecapGallery } from "@/components/RecapGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Tile } from "@/components/Tile";
 import { EventPoster, seedFrom } from "@/components/EventPoster";
@@ -36,6 +37,7 @@ export default async function EventPage({ params }: Props) {
 
   const type = getEventType(event.type);
   const vertical = getVertical(event.vertical);
+  const cover = coverPhoto(event.recap?.gallery);
   const sameDay = longDate(event.start) === longDate(event.end);
 
   return (
@@ -63,12 +65,25 @@ export default async function EventPage({ params }: Props) {
 
             <div className="enter flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ "--i": 2 } as React.CSSProperties}>
               {/* Cover artwork, generated from the event's colour and shape */}
-              <EventPoster
-                tone={type.tone}
-                shape={vertical.shape}
-                seed={seedFrom(event.slug)}
-                className="hidden aspect-[16/9] w-full rounded-card lg:block print:block"
-              />
+              {cover?.src ? (
+                <div className="relative hidden aspect-[16/9] overflow-hidden rounded-card lg:block print:block">
+                  <Image
+                    src={cover.src}
+                    alt={cover.caption}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 400px, 0px"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <EventPoster
+                  tone={type.tone}
+                  shape={vertical.shape}
+                  seed={seedFrom(event.slug)}
+                  className="hidden aspect-[16/9] w-full rounded-card lg:block print:block"
+                />
+              )}
               <EventAction event={event} />
               <EventShare title={event.title} />
             </div>
@@ -133,9 +148,9 @@ export default async function EventPage({ params }: Props) {
               <SectionHeading id="gallery-heading" tone={type.tone} shape={vertical.shape}>
                 Gallery
               </SectionHeading>
-              <p className="mt-2 text-sm text-muted">Sample artwork for now. Photos from the night replace these.</p>
+              <p className="mt-2 text-sm text-muted">Photos from GDG RVCE&apos;s Instagram and LinkedIn.</p>
               <div className="mt-4">
-                <RecapGallery captions={event.recap.gallery} tone={type.tone} shape={vertical.shape} />
+                <RecapGallery photos={event.recap.gallery} tone={type.tone} shape={vertical.shape} />
               </div>
             </section>
           ) : null}

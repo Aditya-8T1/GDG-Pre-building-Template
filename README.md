@@ -84,7 +84,7 @@ The design tokens (colours for both themes, fonts, corner sizes) are in `src/app
 - **Responsive.** Laid out for phone, tablet and desktop.
 - **Accessible.** Keyboard focus rings, a skip link, labelled controls, readable contrast in both themes, and colour is never the only cue: every coloured tile sits next to its name.
 - **No tracking.** No analytics, counters, attendee lists, comments or chat.
-- **Sample content only.** Every name, event and link is made up.
+- **Sample content only.** Upcoming events, team members and links are made up. The five past events in Memories are real GDG RVCE events; their photos and numbers come from the chapter's own Instagram and LinkedIn posts, used with the lead's permission, and no student or speaker is named. Times and some agenda details for those events are approximate.
 - **GDG brand.** Built around the four Google colours and set in Google Sans Flex. The logo slot in the navbar is a plain placeholder until the official asset is shared, and the footer says plainly that this is not an official Google website.
 
 ## Motion
@@ -130,6 +130,7 @@ Layout shift is 0 on every page. A whole page weighs about 330 KB, font and scri
 - Font: [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) by Google, SIL Open Font License, loaded through [Fontsource](https://fontsource.org)
 - Icons: [Lucide](https://lucide.dev), ISC License
 - Animation: [Motion](https://motion.dev), MIT License
-- All tile shapes and event artwork are original and drawn in code. The site uses no photos or third-party artwork.
+- All tile shapes and event artwork are original and drawn in code.
+- Past-event photos: GDG RVCE (Instagram @gdg_rvce and LinkedIn), cropped and resized. No third-party artwork.
 
 This is a student project for a community design challenge. It is not an official Google website.

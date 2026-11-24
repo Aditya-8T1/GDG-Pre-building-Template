@@ -1,7 +1,10 @@
-// Mock event data. All names, people and links here are made up.
+// Event data. Upcoming events are invented sample content; the past events are
+// real GDG RVCE events (see the note above them). All links are placeholders.
 // Later, a real backend can return the same shape and no page needs to change.
 
 import type { EventTypeId, VerticalId } from "./verticals";
+
+export type Photo = { caption: string; src?: string };
 
 export type GdgEvent = {
   slug: string;
@@ -18,9 +21,9 @@ export type GdgEvent = {
   speakers: { name: string; role: string }[];
   bring?: string[];
   registerUrl: string;
-  // Only past events have a recap.
-  // "gallery" lists photo captions. Each one is a slot waiting for a real photo.
-  recap?: { headline: string; body: string; highlights: string[]; gallery: string[] };
+  // Only past events have a recap. A gallery item without "src" shows
+  // generated artwork in the event's colour and shape instead of a photo.
+  recap?: { headline: string; body: string; highlights: string[]; gallery: Photo[] };
 };
 
 export const events: GdgEvent[] = [
@@ -190,137 +193,170 @@ export const events: GdgEvent[] = [
   },
 
   // ---------- Past events ----------
+  // These five are real GDG RVCE events. The photos come from the chapter's own
+  // Instagram and LinkedIn posts, and the numbers are the ones those posts give.
+  // Exact times and some agenda details were not in the posts and are approximate.
+  // No student or speaker is named here.
   {
-    slug: "study-jam-night",
-    title: "Study Jam Night",
-    type: "community",
-    vertical: "cloud",
-    start: "2026-11-06T18:00:00+05:30",
-    end: "2026-11-07T06:00:00+05:30",
-    venue: "CSE Block",
-    mode: "In person",
-    summary: "An all-night build session for Google Cloud skill badges.",
-    about: [
-      "One night, a hall full of laptops, and a shared goal of finishing the Cloud skill badges together.",
-    ],
-    agenda: [
-      { time: "6:00 PM", label: "Kick-off" },
-      { time: "12:00 AM", label: "Midnight demos" },
-      { time: "6:00 AM", label: "Wrap-up" },
-    ],
-    speakers: [{ name: "Tanvi Deshpande", role: "Cloud vertical" }],
-    registerUrl: "https://example.com/register/study-jam-night",
-    recap: {
-      headline: "One night, forty projects",
-      body: "What started as a quiet badge session turned into a room-wide build night. By sunrise there were forty small projects on the wall and a queue for the demo screen.",
-      highlights: [
-        "Forty projects demoed before breakfast",
-        "First-years shipped more than half of them",
-        "The 3 AM debugging table became its own event",
-      ],
-      gallery: ["Kick-off, 6 PM", "The demo wall", "3 AM debugging table", "Midnight demos", "Sunrise wrap-up"],
-    },
-  },
-  {
-    slug: "git-from-zero",
-    title: "Git and GitHub from Zero",
-    type: "workshop",
-    vertical: "dev",
-    start: "2026-10-10T14:00:00+05:30",
-    end: "2026-10-10T16:00:00+05:30",
-    venue: "Lab 3, CSE Block",
-    mode: "In person",
-    summary: "Commits, branches and pull requests, without the fear.",
-    about: [
-      "A slow, friendly introduction to version control for people who have only ever emailed zip files.",
-    ],
-    agenda: [
-      { time: "2:00 PM", label: "What Git actually does" },
-      { time: "2:30 PM", label: "Branches and merges" },
-      { time: "3:15 PM", label: "Your first pull request" },
-    ],
-    speakers: [{ name: "Rohan Kulkarni", role: "Development vertical" }],
-    registerUrl: "https://example.com/register/git-from-zero",
-    recap: {
-      headline: "Everyone left with a merged pull request",
-      body: "We ended the session with a shared repository where every attendee added their name through a pull request. Merge conflicts included, on purpose.",
-      highlights: ["A full lab on a Saturday", "Every attendee merged a PR", "Cheat sheet shared afterwards"],
-      gallery: ["A full lab", "First merge conflict", "The shared repository", "Cheat sheets"],
-    },
-  },
-  {
-    slug: "compose-camp",
-    title: "Compose Camp",
-    type: "workshop",
-    vertical: "dev",
-    start: "2026-09-19T10:00:00+05:30",
-    end: "2026-09-19T15:00:00+05:30",
-    venue: "Lab 1, ECE Block",
-    mode: "In person",
-    summary: "Build your first Android app with Jetpack Compose in a day.",
-    about: ["A full-day camp that goes from installing Android Studio to a working app on your own phone."],
-    agenda: [
-      { time: "10:00 AM", label: "Setup and Kotlin basics" },
-      { time: "12:00 PM", label: "Layouts in Compose" },
-      { time: "2:00 PM", label: "State and navigation" },
-    ],
-    speakers: [{ name: "Ishaan Verma", role: "Development vertical" }],
-    registerUrl: "https://example.com/register/compose-camp",
-    recap: {
-      headline: "Thirty phones, thirty first apps",
-      body: "By the afternoon the room was passing phones around to try each other's apps. A few of them have kept building since.",
-      highlights: ["Apps running on real devices", "Mentors from three verticals", "Follow-up sessions requested"],
-      gallery: ["Setup hour", "First app on a phone", "Passing phones around", "Mentors at work"],
-    },
-  },
-  {
-    slug: "paper-to-code",
-    title: "From Paper to Code",
-    type: "talk",
-    vertical: "aiml",
-    start: "2026-09-05T17:00:00+05:30",
-    end: "2026-09-05T18:00:00+05:30",
-    venue: "Google Meet",
-    mode: "Online",
-    summary: "How to turn a machine learning paper into something that runs.",
-    about: ["A practical talk on reading a paper for its method, finding the missing details, and reproducing the result."],
-    agenda: [
-      { time: "5:00 PM", label: "Reading for the method" },
-      { time: "5:25 PM", label: "Live reproduction" },
-      { time: "5:50 PM", label: "Questions" },
-    ],
-    speakers: [{ name: "Arjun Nair", role: "AI / ML vertical" }],
-    registerUrl: "https://example.com/register/paper-to-code",
-    recap: {
-      headline: "A paper reproduced live, bugs and all",
-      body: "The demo broke twice, which turned out to be the most useful part. The notebook is shared with everyone who attended.",
-      highlights: ["Live reproduction on stream", "Notebook shared", "Led to the Paper Reading Club"],
-      gallery: ["The paper", "Live notebook", "Questions"],
-    },
-  },
-  {
-    slug: "orientation-26",
-    title: "Orientation 26",
+    slug: "sip-2026",
+    title: "SIP 2026 Club Showcase",
     type: "community",
     vertical: "events",
-    start: "2026-08-22T16:00:00+05:30",
-    end: "2026-08-22T18:00:00+05:30",
-    venue: "Main Auditorium",
+    start: "2026-08-28T10:00:00+05:30",
+    end: "2026-08-28T16:00:00+05:30",
+    venue: "Seminar halls",
     mode: "In person",
-    summary: "Meet the verticals, meet the team, and find where you fit.",
-    about: ["The first event of the year. Every vertical gets five minutes on stage, and then the floor opens up."],
-    agenda: [
-      { time: "4:00 PM", label: "Welcome" },
-      { time: "4:20 PM", label: "Eight verticals, five minutes each" },
-      { time: "5:15 PM", label: "Open floor" },
+    summary: "Our part of the Student Induction Programme: first-years meet GDG RVCE for the first time.",
+    about: [
+      "Every year the Student Induction Programme gives each club a day with the new batch. Ours was a full day of short sessions on Google technologies, hands-on activities and a lot of questions about how to join.",
     ],
-    speakers: [{ name: "Meera Iyer", role: "Chapter lead" }],
-    registerUrl: "https://example.com/register/orientation-26",
+    agenda: [
+      { time: "10:00 AM", label: "Welcome to GDG RVCE" },
+      { time: "11:00 AM", label: "Google tech, the short version" },
+      { time: "1:30 PM", label: "Challenges and activities" },
+      { time: "3:30 PM", label: "Meet the team" },
+    ],
+    speakers: [{ name: "GDG RVCE Core Team", role: "Hosts" }],
+    registerUrl: "https://example.com/register/sip-2026",
     recap: {
-      headline: "A full auditorium to start the year",
-      body: "Eight verticals pitched what they do, and the open floor afterwards ran an hour over. Most of this year's projects began as conversations that evening.",
-      highlights: ["All eight verticals on stage", "Open floor ran an hour over", "New members across every branch"],
-      gallery: ["A full auditorium", "Vertical pitches", "The open floor", "New members", "The team"],
+      headline: "350 sign-ups, 91% showed up",
+      body: "Every slot was booked before the day started, and almost everyone who registered came. It was the strongest start to a year the chapter has had.",
+      highlights: ["350+ registrations", "Every slot fully booked", "91% attendance"],
+      gallery: [
+        { caption: "The whole room, at the end of the day", src: "/events/sip-2026/sip-group.webp" },
+        { caption: "A packed hall", src: "/events/sip-2026/sip-hall.webp" },
+        { caption: "New friends, first week", src: "/events/sip-2026/sip-hands.webp" },
+      ],
+    },
+  },
+  {
+    slug: "devsprint-26",
+    title: "DevSprint '26",
+    type: "workshop",
+    vertical: "aiml",
+    start: "2026-04-18T14:00:00+05:30",
+    end: "2026-04-18T17:00:00+05:30",
+    venue: "Seminar halls",
+    mode: "In person",
+    summary: "Four hands-on sessions to get students ready for Solutions Challenge 2026.",
+    about: [
+      "A series of four sessions built around one idea: the best way to learn is to build. Each one took a single skill from zero to something you could use in a hackathon the same week.",
+    ],
+    agenda: [
+      { time: "Session 1", label: "Ok Google, Build My AI: RAG and real use cases" },
+      { time: "Session 2", label: "Vibe Coding Done Right: AI help without losing control" },
+      { time: "Session 3", label: "How to Win a Hackathon: research and pitching" },
+      { time: "Session 4", label: "Build Fast, Ship Secure: keeping your GitHub clean" },
+    ],
+    speakers: [{ name: "GDG RVCE Core Team", role: "Hosts" }],
+    registerUrl: "https://example.com/register/devsprint-26",
+    recap: {
+      headline: "Four sessions, 200+ builders",
+      body: "Development, discussions and goodies. People came for one session and stayed for the series, and a good number of them went on to enter Solutions Challenge 2026.",
+      highlights: ["4 hands-on sessions", "200+ participants", "Built for Solutions Challenge 2026"],
+      gallery: [
+        { caption: "A full hall for the last session", src: "/events/devsprint-26/devsprint-audience.webp" },
+        { caption: "Everyone, at the wrap", src: "/events/devsprint-26/devsprint-group.webp" },
+        { caption: "Design-first apps with Stitch", src: "/events/devsprint-26/devsprint-stitch.webp" },
+        { caption: "Meeting Antigravity", src: "/events/devsprint-26/devsprint-antigravity.webp" },
+        { caption: "Ok Google, build my AI", src: "/events/devsprint-26/devsprint-hall.webp" },
+      ],
+    },
+  },
+  {
+    slug: "cloud-study-jams",
+    title: "Google Cloud Study Jams 2025-26",
+    type: "workshop",
+    vertical: "cloud",
+    start: "2026-04-22T16:00:00+05:30",
+    end: "2026-04-22T18:00:00+05:30",
+    venue: "Amphitheatre",
+    mode: "In person",
+    summary: "Weeks of Google Cloud Skills Boost labs, ending in certificates and a pile of merch.",
+    about: [
+      "Participants worked through Google Cloud Skills Boost labs over several weeks, covering cloud computing, AI and ML, data engineering and cloud-native tools. We finished outdoors, handing out merch to everyone who saw it through.",
+      "Thanks to Google for Developers for the GCP credits that made it possible.",
+    ],
+    agenda: [
+      { time: "Weeks 1-4", label: "Skills Boost labs, at your own pace" },
+      { time: "Final day", label: "Wrap-up and merch handout" },
+    ],
+    speakers: [{ name: "GDG RVCE Cloud Team", role: "Facilitators" }],
+    registerUrl: "https://example.com/register/cloud-study-jams",
+    recap: {
+      headline: "98 certifications, and the merch to prove it",
+      body: "Finishing a Study Jam takes weeks of steady work. Fifty-four people went all the way, and the wrap-up ended with bottles, shirts, stickers and backpacks going round the amphitheatre.",
+      highlights: ["98 certifications earned", "20 skill badges each for top finishers", "54 top performers recognised"],
+      gallery: [
+        { caption: "The finishers", src: "/events/cloud-study-jams/cloud-group.webp" },
+        { caption: "Before the handout", src: "/events/cloud-study-jams/cloud-briefing.webp" },
+        { caption: "The merch, waiting", src: "/events/cloud-study-jams/cloud-merch.webp" },
+      ],
+    },
+  },
+  {
+    slug: "vision-2047",
+    title: "VISION 2047 Hackathon",
+    type: "hackathon",
+    vertical: "dev",
+    start: "2025-12-12T09:00:00+05:30",
+    end: "2025-12-13T18:00:00+05:30",
+    venue: "Labs and seminar halls",
+    mode: "In person",
+    summary: "India's first web-series-based national hackathon, Karnataka edition, organised by GDG RVCE.",
+    about: [
+      "A national-level hackathon with a 1 lakh rupee prize pool, powered by FlairXNetworks. It ran in two phases: an online screening round, then a two-day final on campus with building and pitching.",
+      "During screening, GDG RVCE volunteers were each paired with teams as their point of contact.",
+    ],
+    agenda: [
+      { time: "Phase 1", label: "Online screening round" },
+      { time: "Day 1", label: "On-campus final: build" },
+      { time: "Day 2", label: "Pitching and results" },
+    ],
+    speakers: [{ name: "GDG RVCE Core Team", role: "Organisers" }],
+    registerUrl: "https://example.com/register/vision-2047",
+    recap: {
+      headline: "800 students, one final on our campus",
+      body: "The Karnataka edition drew entries from across the country. The best teams spent two days on campus building and pitching, with our volunteers running the floor.",
+      highlights: ["800+ participants", "Two-phase format", "₹1 lakh prize pool"],
+      gallery: [
+        { caption: "The team behind it", src: "/events/vision-2047/vision-group.webp" },
+        { caption: "Day one, heads down", src: "/events/vision-2047/vision-crowd.webp" },
+        { caption: "Volunteers on the floor", src: "/events/vision-2047/vision-team.webp" },
+        { caption: "Opening ceremony", src: "/events/vision-2047/vision-lamp.webp" },
+      ],
+    },
+  },
+  {
+    slug: "gateway-to-gsoc",
+    title: "Gateway to GSoC",
+    type: "talk",
+    vertical: "oss",
+    start: "2024-12-26T14:00:00+05:30",
+    end: "2024-12-26T16:00:00+05:30",
+    venue: "Auditorium",
+    mode: "In person",
+    summary: "How to get into Google Summer of Code, from two people who have done it.",
+    about: [
+      "A talk for first and second years on open source and on cracking Google Summer of Code, with live open-source contributions on screen.",
+    ],
+    agenda: [
+      { time: "2:00 PM", label: "What is open source?" },
+      { time: "2:40 PM", label: "What is Google Summer of Code?" },
+      { time: "3:20 PM", label: "A live contribution" },
+      { time: "3:45 PM", label: "Questions" },
+    ],
+    speakers: [{ name: "GSoC Contributors", role: "Guest speakers" }],
+    registerUrl: "https://example.com/register/gateway-to-gsoc",
+    recap: {
+      headline: "A room full of future contributors",
+      body: "The hall filled with first and second years, and the questions ran long after the last slide. Several people opened their first pull request that week.",
+      highlights: ["Live open-source contributions", "Aimed at first and second years", "Q&A ran over time"],
+      gallery: [
+        { caption: "Your gateway to GSoC", src: "/events/gateway-to-gsoc/gsoc-stage.webp" },
+        { caption: "Taking notes", src: "/events/gateway-to-gsoc/gsoc-audience.webp" },
+        { caption: "What is Google Summer of Code?", src: "/events/gateway-to-gsoc/gsoc-what.webp" },
+      ],
     },
   },
 ];

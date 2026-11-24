@@ -5,7 +5,9 @@ import { pastEvents, upcomingEvents } from "@/data/events";
 import { getEventType, getVertical, toneText } from "@/data/verticals";
 import { longDate, time } from "@/lib/dates";
 import { useNow } from "@/lib/useNow";
+import Image from "next/image";
 import { Countdown } from "./Countdown";
+import { coverPhoto } from "./RecapGallery";
 import { EventPoster } from "./EventPoster";
 import { Tile } from "./Tile";
 
@@ -16,6 +18,7 @@ export function HomeEvents() {
   const upcoming = upcomingEvents(now);
   const next = upcoming[0];
   const recap = pastEvents(now).find((e) => e.recap);
+  const recapCover = coverPhoto(recap?.recap?.gallery);
 
   return (
     <>
@@ -35,12 +38,24 @@ export function HomeEvents() {
         {/* Latest recap */}
         {recap?.recap ? (
           <article className="enter card flex flex-col overflow-hidden" style={{ "--i": 9 } as React.CSSProperties}>
-            <EventPoster
-              tone={getEventType(recap.type).tone}
-              shape={getVertical(recap.vertical).shape}
-              wide
-              className="h-28 w-full sm:h-32"
-            />
+            {recapCover?.src ? (
+              <div className="relative h-40 w-full sm:h-48">
+                <Image
+                  src={recapCover.src}
+                  alt={recapCover.caption}
+                  fill
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <EventPoster
+                tone={getEventType(recap.type).tone}
+                shape={getVertical(recap.vertical).shape}
+                wide
+                className="h-28 w-full sm:h-32"
+              />
+            )}
             <div className="flex flex-1 flex-col p-5 sm:p-7">
             <p className="flex items-center gap-2 text-sm font-semibold text-green-t">
               <Tile tone="green" shape={getVertical(recap.vertical).shape} size={24} />

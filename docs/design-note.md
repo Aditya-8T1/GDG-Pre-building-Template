@@ -40,7 +40,7 @@ Motion repeats the idea: parts come together. The hero mosaic solves itself like
 | Use the official chapter name | "GDG on Campus RVCE" everywhere, in one place in the code |
 | Open, friendly, developer-focused tone; not an official Google product | Plain student-club wording; the footer states that this is not an official Google website |
 | No third-party logos; credit fonts, icons and images | None used. Font, icons and animation library are credited in the README; all artwork is drawn in code |
-| Sample content only, no tracking | Every name, event and link is invented. No analytics, counters, attendee lists, comments or chat |
+| Sample content only, no tracking | Upcoming events, team members and links are invented. The five past events are real GDG RVCE events, with photos from the chapter's own Instagram and LinkedIn, used with the lead's permission and with no one named. No analytics, counters, attendee lists, comments or chat |
 
 ## Quality
 

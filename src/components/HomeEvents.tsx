@@ -94,7 +94,7 @@ function NextEventCard({ slug }: { slug: string }) {
       <div>
         <p className={`flex items-center gap-2 text-sm font-semibold ${toneText[type.tone]}`}>
           <Tile tone={type.tone} shape={vertical.shape} size={24} />
-          Next event · {type.name} · {vertical.name}
+          Next up: A {type.id === "community" ? "Community Meetup" : type.name} from the {vertical.name} Vertical
         </p>
         <h2 id="next-heading" className="h-card mt-3 text-3xl sm:text-5xl">
           {event.title}

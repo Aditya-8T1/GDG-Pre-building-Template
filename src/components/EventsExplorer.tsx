@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { pastEvents, upcomingEvents } from "@/data/events";
 import {
   eventTypes,
@@ -96,6 +96,19 @@ export function EventsExplorer() {
   });
 
   const hasFilters = q !== "" || type !== "all" || vertical !== "all";
+  // Pressing "/" anywhere on the page jumps to the search box.
+  const searchBox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const typing = event.target instanceof HTMLElement && event.target.closest("input, textarea, select");
+      if (event.key !== "/" || typing || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      searchBox.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const clear = () => {
     window.clearTimeout(writeTimer.current);
     setQueryText("");
@@ -118,8 +131,30 @@ export function EventsExplorer() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name, venue or vertical"
-            className="h-12 w-full rounded-tile border border-line bg-bg pr-4 pl-11 text-base placeholder:text-muted hover:border-fg"
+            ref={searchBox}
+            className="h-12 w-full rounded-tile border border-line bg-bg pr-12 pl-11 text-base placeholder:text-muted hover:border-fg [&::-webkit-search-cancel-button]:hidden"
           />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                searchBox.current?.focus();
+              }}
+              aria-label="Clear search"
+              className="absolute top-1/2 right-1 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-tile text-muted hover:bg-tile hover:text-fg"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          ) : (
+            // A hint for the keyboard shortcut, on screens that have a keyboard
+            <kbd
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 rounded-md border border-line px-2 py-0.5 font-sans text-sm text-muted lg:block"
+            >
+              /
+            </kbd>
+          )}
         </div>
 
         <div role="group" aria-label="Show upcoming events or memories of past events" className="flex rounded-tile border border-line p-1">

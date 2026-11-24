@@ -49,7 +49,11 @@ export function EventRow({ event, past = false }: { event: GdgEvent; past?: bool
         </p>
       </div>
 
-      <span className="tag hidden sm:inline-flex">{vertical.name}</span>
+      {/* Where it happens, and which vertical runs it */}
+      <span className="hidden items-center gap-1.5 sm:flex">
+        <span className="tag hidden md:inline-flex">{event.mode}</span>
+        <span className="tag">{vertical.name}</span>
+      </span>
 
       <ArrowUpRight
         className="size-5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"

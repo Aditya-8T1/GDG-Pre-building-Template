@@ -12,10 +12,11 @@ function subscribe(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-export function useCalmMotion(): boolean {
+// "whileLoading" is the answer used on the server and for the very first paint.
+export function useCalmMotion(whileLoading = true): boolean {
   return useSyncExternalStore(
     subscribe,
     () => window.matchMedia(query).matches,
-    () => true,
+    () => whileLoading,
   );
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { upcomingEvents, type GdgEvent } from "@/data/events";
 import { getEventType, getVertical, verticals, type Shape, type Tone } from "@/data/verticals";
 import { dayOfMonth, shortMonth } from "@/lib/dates";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import { useNow } from "@/lib/useNow";
 import { useShowKey } from "@/lib/useShowKey";
 import { EventTile } from "./EventTile";
@@ -126,7 +127,8 @@ export function HeroMosaic() {
 
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const reduced = useReducedMotion();
+  const reduced = useCalmMotion(false);
+  const undo = useRef<Move | null>(null); // the move that puts the last idle slide back
   const showKey = useShowKey(); // rebuilds the tiles when the page is shown again
   const busy = useRef(false); // true while the pointer or keyboard focus is on the mosaic
 
@@ -171,17 +173,26 @@ export function HeroMosaic() {
     const pending: number[] = [];
     const id = window.setInterval(() => {
       if (busy.current || document.hidden) return;
-      if (Math.random() < 0.3) {
+      if (!undo.current && Math.random() < 0.3) {
         // A single tile turns: two clicks, a pause, two more, ending upright again.
         const cell = Math.floor(Math.random() * TOTAL);
         [0, 1, 3, 4].forEach((beat) => pending.push(window.setTimeout(() => turn(cell), beat * SPIN_CLICK_MS)));
       } else {
+        // Slide a row or column away, and slide it back on the next beat,
+        // so the puzzle always comes to rest solved.
+        if (undo.current) {
+          play(undo.current);
+          undo.current = null;
+          return;
+        }
         const axis = Math.random() < 0.5 ? "row" : "col";
-        play({
+        const move: Move = {
           axis,
           index: Math.floor(Math.random() * (axis === "row" ? ROWS : COLUMNS)),
           dir: Math.random() < 0.5 ? 1 : -1,
-        });
+        };
+        play(move);
+        undo.current = reverse(move);
       }
     }, IDLE_STEP_MS);
     return () => {
@@ -197,7 +208,11 @@ export function HeroMosaic() {
   // per frame, which keeps the puzzle light even on slow phones.
   // Slides are quicker while solving, slow and soft once idle. The curve
   // overshoots a touch, so a tile settles into its slot.
-  const slideTransition = `translate ${phase === "idle" ? 950 : 500}ms cubic-bezier(0.3, 1.22, 0.4, 1)`;
+  // With reduced motion the puzzle is simply shown solved, with no movement.
+  const order = reduced ? SOLVED : grid.order;
+  const slideTransition = reduced
+    ? "none"
+    : `translate ${phase === "idle" ? 950 : 500}ms cubic-bezier(0.3, 1.22, 0.4, 1)`;
 
   return (
     <ul
@@ -213,7 +228,7 @@ export function HeroMosaic() {
           "custom" passes the slide direction to the leaving and arriving tile. */}
       <AnimatePresence key={showKey} mode="popLayout" initial={false} custom={grid.direction}>
         {cells.map((cell, cellIndex) => {
-          const slot = grid.order.indexOf(cellIndex); // where this tile is right now
+          const slot = order.indexOf(cellIndex); // where this tile is right now
           const column = slot % COLUMNS;
           const dx = column - (cellIndex % COLUMNS);
           const dy = Math.floor(slot / COLUMNS) - Math.floor(cellIndex / COLUMNS);

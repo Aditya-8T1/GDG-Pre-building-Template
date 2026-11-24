@@ -39,8 +39,8 @@ So every event has its own tile. Firebase 101 is a blue dome: a Cloud workshop. 
 | Route | What it shows |
 | --- | --- |
 | `/` | Intro, next event with a live countdown, latest recap, the eight verticals, the four event types, team and community links |
-| `/events` | All events with search, filters by event type and vertical, and a switch between Upcoming and Memories (past events with photos). The filters live in the page address, so the back button restores them and a filtered view can be shared as a link |
-| `/events/[slug]` | One event: date, time, venue or online details, registration link, agenda, speakers, recap. "Share" opens the share sheet or copies the link, and "Save as poster" prints the page as a clean poster or PDF |
+| `/events` | All events with search, filters by event type and vertical, and a switch between Upcoming and Memories (past events with photos). The filters live in the page address, so the back button restores them and a filtered view can be shared as a link. Press `/` to jump to the search box |
+| `/events/[slug]` | One event: date, time, venue or online details, registration link, agenda, speakers, recap. "Add to calendar" downloads a calendar file for any calendar app, "Share" opens the share sheet or copies the link, and "Save as poster" prints the page as a clean poster or PDF |
 | `/team` | Team profiles grouped by role, with a filter by vertical |
 | `/design-system` | Not in the navigation. The colours, type, tiles and components on one page, for reviewers |
 
@@ -98,7 +98,7 @@ Every animation moves or fades an element and nothing else, so the browser can r
 | Theme toggle | The new theme spreads out in a circle from the button | View Transitions |
 | Below the fold | Sections arrive as you scroll and rewind when you scroll back | CSS scroll-driven animations |
 | Navbar | Slides away on scroll down, returns on scroll up | CSS and a small scroll listener |
-| Hero mosaic | A puzzle: it opens scrambled and solves itself, then a row or column slides one step every few seconds and single tiles turn in 90 degree clicks. | Motion |
+| Hero mosaic | A puzzle: it opens scrambled and solves itself. After that a row or column slides one step and slides back, and single tiles turn in 90 degree clicks, so it always comes to rest solved | CSS transitions and Motion |
 | Countdown | Numbers flip like departure board cards | Motion |
 | Events | Rows slide into place when you filter; the Upcoming and Memories views crossfade | Motion |
 | Opening an event | The event's tile travels from the list into the page header | View Transitions |

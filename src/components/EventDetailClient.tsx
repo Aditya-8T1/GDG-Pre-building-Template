@@ -2,6 +2,8 @@
 
 import { events, isPast, type GdgEvent } from "@/data/events";
 import { getEventType, toneText } from "@/data/verticals";
+import { CalendarPlus } from "lucide-react";
+import { downloadCalendarFile } from "@/lib/calendar";
 import { useNow } from "@/lib/useNow";
 import { Countdown } from "./Countdown";
 import { EventRow, eventRowItemClass } from "./EventRow";
@@ -26,10 +28,16 @@ export function EventAction({ event }: { event: GdgEvent }) {
     <div data-print="hide" className="flex flex-col gap-5">
       <Countdown target={event.start} accentClass={toneText[tone]} />
       <div>
-        <a href={event.registerUrl} target="_blank" rel="noreferrer" className="btn btn-primary w-full sm:w-auto">
-          Register for this event
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <a href={event.registerUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+            Register for this event
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {/* Downloads a small calendar file that any calendar app can open */}
+          <button type="button" onClick={() => downloadCalendarFile(event)} className="btn btn-outline">
+            <CalendarPlus className="size-4" aria-hidden /> Add to calendar
+          </button>
+        </div>
         <p className="mt-2 text-sm text-muted">Free for all RVCE students. Registration opens in a new tab.</p>
       </div>
     </div>

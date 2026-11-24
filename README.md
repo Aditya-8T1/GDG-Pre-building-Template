@@ -114,6 +114,17 @@ Every animation moves or fades an element and nothing else, so the browser can r
 - **Idle work stops when unseen.** The mosaic stops swapping when it is off screen or the tab is hidden.
 - **Nothing depends on JavaScript to be visible.** Content is in the HTML first, in its final place, and animation is added on top.
 
+## Measured
+
+Lighthouse, run on the live site on 24 Nov 2026 (Home, Events, one event page and Team).
+
+| | Accessibility | Best practices | SEO | Performance |
+| --- | --- | --- | --- | --- |
+| Desktop | 100 | 100 | 100 | 99 to 100 |
+| Phone (simulated slow phone on slow 4G) | 100 | 100 | 100 | 81 to 90 |
+
+Layout shift is 0 on every page. A whole page weighs about 330 KB, font and scripts included. Phone performance scores move a few points between runs.
+
 ## Credits
 
 - Font: [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) by Google, SIL Open Font License, loaded through [Fontsource](https://fontsource.org)

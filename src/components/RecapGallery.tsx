@@ -16,15 +16,36 @@ type SlotProps = {
 // One picture in a gallery. Real photos are shown with next/image, which serves
 // a resized copy for each screen. A slot without a photo shows generated artwork
 // in the event's colour and shape, so the layout never has a hole in it.
-export function PhotoSlot({ photo, tone, shape, large = false, wide = false, showCaption = true, sizes = "25vw" }: SlotProps) {
-  const ratio = wide ? "aspect-[16/9]" : large ? "aspect-[4/3]" : "aspect-square";
+export function PhotoSlot({
+  photo,
+  tone,
+  shape,
+  large = false,
+  wide = false,
+  showCaption = true,
+  sizes = "25vw",
+}: SlotProps) {
+  const ratio = wide
+    ? "aspect-[16/9]"
+    : large
+      ? "aspect-[4/3]"
+      : "aspect-square";
   return (
     <figure>
       {photo.src ? (
-        <div className={`relative overflow-hidden rounded-tile bg-tile ${ratio}`}>
+        <div
+          className={`relative overflow-hidden rounded-tile bg-tile ${ratio}`}
+        >
           {/* When the caption is shown it already describes the photo, so the
               image itself gets an empty alt and screen readers say it once. */}
-          <Image src={photo.src} alt={showCaption ? "" : photo.caption} fill sizes={sizes} className="object-cover" />
+          <Image
+            src={photo.src}
+            alt={showCaption ? "" : photo.caption}
+            fill
+            sizes={sizes}
+            quality={85}
+            className="object-cover"
+          />
         </div>
       ) : (
         <EventPoster
@@ -35,7 +56,11 @@ export function PhotoSlot({ photo, tone, shape, large = false, wide = false, sho
           className={`w-full rounded-tile ${ratio}`}
         />
       )}
-      {showCaption ? <figcaption className="mt-1.5 text-sm leading-snug text-muted">{photo.caption}</figcaption> : null}
+      {showCaption ? (
+        <figcaption className="mt-1.5 text-sm leading-snug text-muted">
+          {photo.caption}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -56,13 +81,20 @@ export function RecapGallery({ photos, tone, shape }: Props) {
     return (
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {photos.map((photo, i) => (
-          <li key={photo.caption} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+          <li
+            key={photo.caption}
+            className={i === 0 ? "col-span-2 row-span-2" : ""}
+          >
             <PhotoSlot
               photo={photo}
               tone={tone}
               shape={shape}
               large={i === 0}
-              sizes={i === 0 ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 270px, 50vw"}
+              sizes={
+                i === 0
+                  ? "(min-width: 1024px) 560px, 100vw"
+                  : "(min-width: 1024px) 270px, 50vw"
+              }
             />
           </li>
         ))}
@@ -70,15 +102,30 @@ export function RecapGallery({ photos, tone, shape }: Props) {
     );
   }
   const [lead, ...rest] = photos;
-  const columns = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" }[rest.length] ?? "grid-cols-2 sm:grid-cols-4";
+  const columns =
+    { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" }[rest.length] ??
+    "grid-cols-2 sm:grid-cols-4";
   return (
     <div className="space-y-3">
-      {lead ? <PhotoSlot photo={lead} tone={tone} shape={shape} wide sizes="(min-width: 1024px) 760px, 100vw" /> : null}
+      {lead ? (
+        <PhotoSlot
+          photo={lead}
+          tone={tone}
+          shape={shape}
+          wide
+          sizes="(min-width: 1024px) 760px, 100vw"
+        />
+      ) : null}
       {rest.length > 0 ? (
         <ul className={`grid gap-3 ${columns}`}>
           {rest.map((photo) => (
             <li key={photo.caption}>
-              <PhotoSlot photo={photo} tone={tone} shape={shape} sizes="(min-width: 1024px) 250px, 33vw" />
+              <PhotoSlot
+                photo={photo}
+                tone={tone}
+                shape={shape}
+                sizes="(min-width: 1024px) 250px, 33vw"
+              />
             </li>
           ))}
         </ul>

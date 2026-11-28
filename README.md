@@ -135,3 +135,4 @@ A page weighs about 410 to 520 KB in total, photos, logo, font and scripts inclu
 - Past-event photos: GDG RVCE (Instagram @gdg_rvce and LinkedIn), cropped and resized. No third-party artwork.
 
 This is a student project for a community design challenge. It is not an official Google website.
+

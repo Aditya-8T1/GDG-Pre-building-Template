@@ -36,10 +36,10 @@ Motion repeats the idea: parts come together. The hero mosaic solves itself like
 | Guideline | What the site does |
 | --- | --- |
 | Use the four Google colours consistently, with readable text | Each colour has one meaning across all pages; contrast checked in both themes |
-| Use the official logo exactly as supplied | The navbar holds a clearly marked placeholder. The logo is never redrawn or imitated, and no tile arrangement copies it |
+| Use the official logo exactly as supplied | The navbar and browser tab use the official GDG logo files published on gdg.community.dev, unmodified, with the light or dark version chosen by theme. The logo is never redrawn or recoloured, and no tile arrangement imitates it |
 | Use the official chapter name | "GDG on Campus RVCE" everywhere, in one place in the code |
 | Open, friendly, developer-focused tone; not an official Google product | Plain student-club wording; the footer states that this is not an official Google website |
-| No third-party logos; credit fonts, icons and images | None used. Font, icons and animation library are credited in the README; all artwork is drawn in code |
+| No third-party logos; credit fonts, icons and images | The only logo is GDG's own. Font, icons, animation library, logo and event photos are credited in the README; all other artwork is drawn in code |
 | Sample content only, no tracking | Upcoming events, team members and links are invented. The five past events are real GDG RVCE events, with photos from the chapter's own Instagram and LinkedIn, used with the lead's permission and with no one named. No analytics, counters, attendee lists, comments or chat |
 
 ## Quality

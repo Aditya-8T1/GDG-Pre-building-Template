@@ -85,7 +85,7 @@ The design tokens (colours for both themes, fonts, corner sizes) are in `src/app
 - **Accessible.** Keyboard focus rings, a skip link, labelled controls, readable contrast in both themes, and colour is never the only cue: every coloured tile sits next to its name.
 - **No tracking.** No analytics, counters, attendee lists, comments or chat.
 - **Sample content only.** Upcoming events, team members and links are made up. The five past events in Memories are real GDG RVCE events; their photos and numbers come from the chapter's own Instagram and LinkedIn posts, used with the lead's permission, and no student or speaker is named. Times and some agenda details for those events are approximate.
-- **GDG brand.** Built around the four Google colours and set in Google Sans Flex. The logo slot in the navbar is a plain placeholder until the official asset is shared, and the footer says plainly that this is not an official Google website.
+- **GDG brand.** Built around the four Google colours and set in Google Sans Flex. The navbar carries the official Google Developer Groups logo, exactly as published on gdg.community.dev (light and dark versions, swapped with the theme), and the footer says plainly that this is not an official Google website.
 
 ## Motion
 
@@ -131,6 +131,7 @@ Layout shift is 0 on every page. A whole page weighs about 330 KB, font and scri
 - Icons: [Lucide](https://lucide.dev), ISC License
 - Animation: [Motion](https://motion.dev), MIT License
 - All tile shapes and event artwork are original and drawn in code.
+- GDG logo: the official Google Developer Groups logo files from gdg.community.dev, used unmodified. The symbol-only versions and the browser tab icon show the same artwork framed to the symbol.
 - Past-event photos: GDG RVCE (Instagram @gdg_rvce and LinkedIn), cropped and resized. No third-party artwork.
 
 This is a student project for a community design challenge. It is not an official Google website.

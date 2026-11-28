@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- the logo SVGs are served as-is; there is nothing to optimise */
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -7,17 +9,24 @@ import { Menu, X } from "lucide-react";
 import { navLinks, site } from "@/data/site";
 import { ThemeToggle } from "./ThemeToggle";
 
-// Until the organisers share the official GDG logo, this dashed box holds its place.
-// The brand rules say never to redraw the logo, so we do not fake one.
-function LogoPlaceholder() {
+// The official Google Developer Groups logo, as published on gdg.community.dev.
+// It is used exactly as supplied: one file for light backgrounds, one for dark,
+// swapped with the theme. On narrow screens only the symbol is shown, which is
+// the same artwork framed to the symbol. The logo is never redrawn or recoloured.
+function GdgLogo() {
   return (
-    <span
-      role="img"
-      aria-label="GDG logo placeholder"
-      className="inline-flex h-7 w-11 items-center justify-center rounded-md border border-dashed border-muted text-[10px] font-semibold tracking-wide text-muted uppercase"
-    >
-      Logo
-    </span>
+    <>
+      {/* Symbol only, below the large breakpoint */}
+      <span className="lg:hidden">
+        <img src="/brand/gdg-mark-light.svg" alt="" width={543} height={301} className="h-6 w-auto dark:hidden" />
+        <img src="/brand/gdg-mark-dark.svg" alt="" width={543} height={301} className="hidden h-6 w-auto dark:block" />
+      </span>
+      {/* Full lockup on wide screens */}
+      <span className="hidden lg:block">
+        <img src="/brand/gdg-logo-light.svg" alt="" width={3003} height={300} className="h-[22px] w-auto dark:hidden" />
+        <img src="/brand/gdg-logo-dark.svg" alt="" width={3003} height={300} className="hidden h-[22px] w-auto dark:block" />
+      </span>
+    </>
   );
 }
 
@@ -51,10 +60,22 @@ export function Navbar() {
       }`}
     >
       <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <LogoPlaceholder />
-          <span className="text-[15px] font-semibold">
+        <Link
+          href="/"
+          aria-label="GDG on Campus RVCE, home"
+          className="flex items-center gap-2.5"
+          onClick={() => setOpen(false)}
+        >
+          <GdgLogo />
+          {/* The chapter name: in full next to the symbol, or after the lockup */}
+          <span className="text-[15px] font-semibold lg:hidden">
             GDG on Campus <span className="font-normal text-muted">RVCE</span>
+          </span>
+          <span className="hidden items-center gap-2.5 text-[15px] font-semibold lg:flex">
+            <span aria-hidden className="h-5 w-px bg-line" />
+            <span>
+              On Campus <span className="font-normal text-muted">RVCE</span>
+            </span>
           </span>
         </Link>
 

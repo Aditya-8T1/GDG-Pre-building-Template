@@ -116,14 +116,14 @@ Every animation moves or fades an element and nothing else, so the browser can r
 
 ## Measured
 
-Lighthouse, run on the live site on 24 Nov 2026 (Home, Events, one event page and Team).
+Lighthouse, run on the live site on 28 Nov 2026, with the real event photos and the official logo in place.
 
 | | Accessibility | Best practices | SEO | Performance |
 | --- | --- | --- | --- | --- |
-| Desktop | 100 | 100 | 100 | 99 to 100 |
-| Phone (simulated slow phone on slow 4G) | 100 | 100 | 100 | 81 to 90 |
+| Desktop (Home) | 100 | 100 | 100 | 99 |
+| Phone (simulated slow phone on slow 4G; Home, Events, one event page) | 100 | 100 | 100 | 82 to 92 |
 
-Layout shift is 0 on every page. A whole page weighs about 330 KB, font and scripts included. Phone performance scores move a few points between runs.
+A page weighs about 410 to 520 KB in total, photos, logo, font and scripts included. Layout shift is 0 on phone and under 0.02 on desktop. Phone performance scores move a few points between runs.
 
 ## Credits
 

@@ -80,7 +80,7 @@ The design tokens (colours for both themes, fonts, corner sizes) are in `src/app
 
 ## How it meets the brief
 
-- **Light and dark themes.** A toggle in the navbar, remembered between visits. It follows the device setting on the first visit.
+- **Light and dark themes.** A toggle in the navbar, remembered between visits. The site opens in light the first time.
 - **Responsive.** Laid out for phone, tablet and desktop.
 - **Accessible.** Keyboard focus rings, a skip link, labelled controls, readable contrast in both themes, and colour is never the only cue: every coloured tile sits next to its name.
 - **No tracking.** No analytics, counters, attendee lists, comments or chat.

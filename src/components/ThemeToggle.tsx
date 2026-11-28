@@ -50,5 +50,5 @@ export function ThemeToggle() {
 }
 
 // Runs before the page paints, so there is no flash of the wrong theme.
-// Uses the saved choice if there is one, otherwise the device setting.
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})();`;
+// Uses the visitor's saved choice if there is one; otherwise the site opens in light.
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})();`;
